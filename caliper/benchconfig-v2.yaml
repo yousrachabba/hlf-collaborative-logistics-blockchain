@@ -1,0 +1,191 @@
+test:
+  name: logistics-network-v2-benchmark
+  description: >
+    Hyperledger Fabric v2 network benchmark. 12 MSPs, 5 channels.
+    Controlled comparisons: R1/R4/R9 use identical workers+TPS to isolate PDC overhead.
+    R1->R2->R3 show linear load ramp on same function.
+  workers:
+    number: 2
+  rounds:
+    - label: R1-InitiateShipment-low
+      description: Vertical invoke, no PDC, 2 workers 5 TPS - baseline
+      txNumber: 200
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 5
+      workload:
+        module: workloads/v2/r1-initiate-shipment.js
+        arguments:
+          contractID: logistics-cc-fw-v2
+          channel: factory-warehouse-v-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R2-InitiateShipment-medium
+      description: Vertical invoke, no PDC, 5 workers 10 TPS - medium load
+      txNumber: 300
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: workloads/v2/r2-initiate-shipment-med.js
+        arguments:
+          contractID: logistics-cc-fw-v2
+          channel: factory-warehouse-v-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R3-InitiateShipment-high
+      description: Vertical invoke, no PDC, 10 workers 20 TPS - peak load
+      txNumber: 400
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 20
+      workload:
+        module: workloads/v2/r3-initiate-shipment-high.js
+        arguments:
+          contractID: logistics-cc-fw-v2
+          channel: factory-warehouse-v-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R4-StorePrivateCosts-low
+      description: PDC invoke CostsLIV, 2 workers 5 TPS - SAME as R1 for clean PDC comparison
+      txNumber: 200
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 5
+      workload:
+        module: workloads/v2/r4-store-private-costs-low.js
+        arguments:
+          contractID: logistics-cc-fh-v2
+          channel: factories-horizontal-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R5-StorePrivateCosts-medium
+      description: PDC invoke CostsLIV, 5 workers 10 TPS - SAME as R2 for PDC comparison
+      txNumber: 300
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: workloads/v2/r5-store-private-costs-med.js
+        arguments:
+          contractID: logistics-cc-fh-v2
+          channel: factories-horizontal-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R6-StorePrivateCosts-variant
+      description: PDC invoke CostsLIV variant costs, 5 workers 10 TPS - additional PDC data point
+      txNumber: 200
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: workloads/v2/r6-store-private-pricing.js
+        arguments:
+          contractID: logistics-cc-fh-v2
+          channel: factories-horizontal-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R7-QueryFactory-medium
+      description: Public query, no PDC, 5 workers 20 TPS - query baseline
+      txNumber: 250
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 20
+      workload:
+        module: workloads/v2/r7-query-factory.js
+        arguments:
+          contractID: logistics-cc-fw-v2
+          channel: factory-warehouse-v-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R8-QueryFactory-high
+      description: Public query, no PDC, 10 workers 40 TPS - peak query load
+      txNumber: 300
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 40
+      workload:
+        module: workloads/v2/r8-query-factory-high.js
+        arguments:
+          contractID: logistics-cc-fw-v2
+          channel: factory-warehouse-v-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R9-QueryOwnPrivateData-medium
+      description: PDC query CostsLIV, 5 workers 20 TPS - SAME as R7 for clean PDC query comparison
+      txNumber: 250
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 20
+      workload:
+        module: workloads/v2/r9-query-own-private-data.js
+        arguments:
+          contractID: logistics-cc-fh-v2
+          channel: factories-horizontal-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R10-QueryOwnPrivateData-high
+      description: PDC query CostsLIV, 10 workers 40 TPS - SAME as R8 for PDC query comparison
+      txNumber: 300
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 40
+      workload:
+        module: workloads/v2/r10-query-own-private-data-high.js
+        arguments:
+          contractID: logistics-cc-fh-v2
+          channel: factories-horizontal-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R11-ProposeJointOrder
+      description: Client horizontal invoke, no PDC, 5 workers 10 TPS
+      txNumber: 150
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: workloads/v2/r11-propose-joint-order.js
+        arguments:
+          contractID: logistics-cc-fh-v2
+          channel: factories-horizontal-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+    - label: R12-StorePrivateBudget
+      description: PDC invoke BudgetsCLI1, 5 workers 10 TPS - client PDC write
+      txNumber: 150
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: workloads/v2/r12-store-private-budget.js
+        arguments:
+          contractID: logistics-cc-fh-v2
+          channel: factories-horizontal-channel
+          identity: FacLivAdmin
+          mspid: FacLivMSP
+
+
+

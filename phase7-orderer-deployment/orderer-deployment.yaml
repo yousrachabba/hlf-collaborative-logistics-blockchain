@@ -1,0 +1,383 @@
+﻿apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"fabric-ca-orderer","namespace":"org-orderer"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"fabric-ca-orderer"}},"template":{"metadata":{"labels":{"app":"fabric-ca-orderer"}},"spec":{"containers":[{"env":[{"name":"FABRIC_CA_HOME","value":"/etc/hyperledger/fabric-ca-server"},{"name":"FABRIC_CA_SERVER_CA_NAME","value":"orderer-ca"},{"name":"FABRIC_CA_SERVER_TLS_ENABLED","value":"true"}],"image":"hyperledger/fabric-ca:1.5.5","name":"fabric-ca","ports":[{"containerPort":7054}],"volumeMounts":[{"mountPath":"/etc/hyperledger/fabric-ca-server","name":"fabric-ca-home"}]}],"volumes":[{"name":"fabric-ca-home","persistentVolumeClaim":{"claimName":"fabric-ca-orderer-pvc"}}]}}}}
+    creationTimestamp: "2025-04-13T11:41:15Z"
+    generation: 1
+    name: fabric-ca-orderer
+    namespace: org-orderer
+    resourceVersion: "470896"
+    uid: 542557b4-e83a-43dd-b71b-656a5541c106
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: fabric-ca-orderer
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: fabric-ca-orderer
+      spec:
+        containers:
+        - env:
+          - name: FABRIC_CA_HOME
+            value: /etc/hyperledger/fabric-ca-server
+          - name: FABRIC_CA_SERVER_CA_NAME
+            value: orderer-ca
+          - name: FABRIC_CA_SERVER_TLS_ENABLED
+            value: "true"
+          image: hyperledger/fabric-ca:1.5.5
+          imagePullPolicy: IfNotPresent
+          name: fabric-ca
+          ports:
+          - containerPort: 7054
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/hyperledger/fabric-ca-server
+            name: fabric-ca-home
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: fabric-ca-home
+          persistentVolumeClaim:
+            claimName: fabric-ca-orderer-pvc
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-04-13T11:41:15Z"
+      lastUpdateTime: "2025-04-13T11:41:20Z"
+      message: ReplicaSet "fabric-ca-orderer-7cbd4d79b" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-04-29T17:32:17Z"
+      lastUpdateTime: "2026-04-29T17:32:17Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "22"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"orderer0","namespace":"org-orderer"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"orderer0"}},"template":{"metadata":{"labels":{"app":"orderer0"}},"spec":{"containers":[{"env":[{"name":"FABRIC_LOGGING_SPEC","value":"INFO"},{"name":"ORDERER_GENERAL_LISTENADDRESS","value":"0.0.0.0"},{"name":"ORDERER_GENERAL_LISTENPORT","value":"7050"},{"name":"ORDERER_GENERAL_BOOTSTRAPMETHOD","value":"none"},{"name":"ORDERER_GENERAL_LOCALMSPID","value":"OrdererMSP"},{"name":"ORDERER_GENERAL_TLS_ENABLED","value":"true"},{"name":"ORDERER_GENERAL_TLS_PRIVATEKEY","value":"/var/hyperledger/orderer/tls/server.key"},{"name":"ORDERER_GENERAL_TLS_CERTIFICATE","value":"/var/hyperledger/orderer/tls/server.crt"},{"name":"ORDERER_GENERAL_TLS_ROOTCAS","value":"[/var/hyperledger/orderer/tls/ca.crt]"},{"name":"ORDERER_CHANNELPARTICIPATION_ENABLED","value":"true"},{"name":"ORDERER_ADMIN_TLS_ENABLED","value":"true"},{"name":"ORDERER_ADMIN_TLS_PRIVATEKEY","value":"/var/hyperledger/orderer/tls/server.key"},{"name":"ORDERER_ADMIN_TLS_CERTIFICATE","value":"/var/hyperledger/orderer/tls/server.crt"},{"name":"ORDERER_ADMIN_TLS_ROOTCAS","value":"[/var/hyperledger/orderer/tls/ca.crt]"},{"name":"ORDERER_ADMIN_LISTENADDRESS","value":"0.0.0.0:7053"},{"name":"ORDERER_OPERATIONS_LISTENADDRESS","value":"0.0.0.0:8443"}],"image":"hyperledger/fabric-orderer:2.4.7","name":"orderer","ports":[{"containerPort":7050,"name":"grpc"},{"containerPort":7053,"name":"admin"},{"containerPort":8443,"name":"operations"}],"volumeMounts":[{"mountPath":"/var/hyperledger/orderer/tls","name":"secret-tls"},{"mountPath":"/var/hyperledger/production","name":"orderer-data"}]}],"volumes":[{"name":"secret-tls","secret":{"secretName":"orderer0-tls"}},{"name":"orderer-data","persistentVolumeClaim":{"claimName":"orderer0-data"}}]}}}}
+    creationTimestamp: "2025-06-21T11:55:56Z"
+    generation: 90
+    name: orderer0
+    namespace: org-orderer
+    resourceVersion: "547592"
+    uid: 12ffd530-4799-4ebd-bea2-ec7ea9e35fdd
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: orderer0
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-05-15T22:03:04+01:00"
+        creationTimestamp: null
+        labels:
+          app: orderer0
+      spec:
+        containers:
+        - env:
+          - name: FABRIC_LOGGING_SPEC
+            value: INFO
+          - name: ORDERER_GENERAL_LISTENADDRESS
+            value: 0.0.0.0
+          - name: ORDERER_GENERAL_LISTENPORT
+            value: "7050"
+          - name: ORDERER_GENERAL_BOOTSTRAPMETHOD
+            value: none
+          - name: ORDERER_GENERAL_LOCALMSPID
+            value: OrdererMSP
+          - name: ORDERER_GENERAL_TLS_ENABLED
+            value: "true"
+          - name: ORDERER_GENERAL_TLS_PRIVATEKEY
+            value: /var/hyperledger/orderer/tls/server.key
+          - name: ORDERER_GENERAL_TLS_CERTIFICATE
+            value: /var/hyperledger/orderer/tls/server.crt
+          - name: ORDERER_GENERAL_TLS_ROOTCAS
+            value: '[/var/hyperledger/orderer/tls/ca.crt]'
+          - name: ORDERER_CHANNELPARTICIPATION_ENABLED
+            value: "true"
+          - name: ORDERER_ADMIN_TLS_ENABLED
+            value: "true"
+          - name: ORDERER_ADMIN_TLS_PRIVATEKEY
+            value: /var/hyperledger/orderer/tls/server.key
+          - name: ORDERER_ADMIN_TLS_CERTIFICATE
+            value: /var/hyperledger/orderer/tls/server.crt
+          - name: ORDERER_ADMIN_TLS_ROOTCAS
+            value: '[/var/hyperledger/orderer/tls/ca.crt]'
+          - name: ORDERER_ADMIN_LISTENADDRESS
+            value: 0.0.0.0:7053
+          - name: ORDERER_OPERATIONS_LISTENADDRESS
+            value: 0.0.0.0:8443
+          - name: ORDERER_ADMIN_TLS_CLIENTROOTCAS
+            value: /var/hyperledger/orderer/tls/ca.crt
+          - name: ORDERER_GENERAL_LOCALMSPDIR
+            value: /etc/hyperledger/fabric/msp
+          - name: ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE
+            value: /var/hyperledger/orderer/tls/server.crt
+          - name: ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY
+            value: /var/hyperledger/orderer/tls/server.key
+          - name: ORDERER_GENERAL_CLUSTER_ROOTCAS
+            value: /var/hyperledger/orderer/tls/ca.crt
+          image: hyperledger/fabric-orderer:2.4.7
+          imagePullPolicy: IfNotPresent
+          name: orderer
+          ports:
+          - containerPort: 7050
+            name: grpc
+            protocol: TCP
+          - containerPort: 7053
+            name: admin
+            protocol: TCP
+          - containerPort: 8443
+            name: operations
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/hyperledger/orderer/tls
+            name: secret-tls
+          - mountPath: /var/hyperledger/production
+            name: orderer-data
+          - mountPath: /etc/hyperledger/fabric/msp
+            name: orderer-msp-dir
+        dnsPolicy: ClusterFirst
+        hostAliases:
+        - hostnames:
+          - orderer0.orderer.example.com
+          ip: 127.0.0.1
+        initContainers:
+        - command:
+          - /bin/sh
+          - -c
+          - mkdir -p /msp/signcerts /msp/keystore /msp/cacerts /msp/admincerts /msp/tlscacerts
+            && cp /secret/sign_cert /msp/signcerts/orderer.pem && cp /secret/priv_sk
+            /msp/keystore/priv_sk && cp /secret/ca_cert /msp/cacerts/ca.pem && cp
+            /secret/admin_cert /msp/admincerts/admin.pem && cp /secret/tlsca_cert
+            /msp/tlscacerts/tlsca.pem && echo MSP ready && ls /msp/
+          env:
+          - name: ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE
+            value: /var/hyperledger/orderer/tls/server.crt
+          - name: ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY
+            value: /var/hyperledger/orderer/tls/server.key
+          - name: ORDERER_GENERAL_CLUSTER_ROOTCAS
+            value: /var/hyperledger/orderer/tls/ca.crt
+          image: busybox
+          imagePullPolicy: Always
+          name: init-orderer-msp
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /secret
+            name: orderer-msp-secret
+          - mountPath: /msp
+            name: orderer-msp-dir
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: secret-tls
+          secret:
+            defaultMode: 420
+            secretName: orderer0-tls
+        - name: orderer-data
+          persistentVolumeClaim:
+            claimName: orderer0-data
+        - emptyDir: {}
+          name: orderer-msp-dir
+        - name: orderer-msp-secret
+          secret:
+            defaultMode: 420
+            secretName: orderer0-msp
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-05-15T21:13:27Z"
+      lastUpdateTime: "2026-05-15T21:13:27Z"
+      message: ReplicaSet "orderer0-58f4cd7f64" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-05-18T12:27:04Z"
+      lastUpdateTime: "2026-05-18T12:27:04Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 90
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"fabric-ca-orderer","namespace":"org-orderer"},"spec":{"ports":[{"port":7054,"targetPort":7054}],"selector":{"app":"fabric-ca-orderer"},"type":"ClusterIP"}}
+    creationTimestamp: "2025-04-13T11:41:45Z"
+    name: fabric-ca-orderer
+    namespace: org-orderer
+    resourceVersion: "3907"
+    uid: 04a424e6-236f-4984-a569-dd3819ab33b2
+  spec:
+    clusterIP: 10.43.196.30
+    clusterIPs:
+    - 10.43.196.30
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 7054
+      protocol: TCP
+      targetPort: 7054
+    selector:
+      app: fabric-ca-orderer
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"orderer0","namespace":"org-orderer"},"spec":{"ports":[{"name":"grpc","port":7050,"targetPort":7050},{"name":"admin","port":7053,"targetPort":7053},{"name":"operations","port":8443,"targetPort":8443}],"selector":{"app":"orderer0"}}}
+    creationTimestamp: "2025-05-16T13:03:27Z"
+    name: orderer0
+    namespace: org-orderer
+    resourceVersion: "166794"
+    uid: 4b2e8216-109c-4694-a3af-f25dc47a24bb
+  spec:
+    clusterIP: 10.43.54.154
+    clusterIPs:
+    - 10.43.54.154
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: grpc
+      port: 7050
+      protocol: TCP
+      targetPort: 7050
+    - name: admin
+      port: 7053
+      protocol: TCP
+      targetPort: 7053
+    - name: operations
+      port: 8443
+      protocol: TCP
+      targetPort: 8443
+    selector:
+      app: orderer0
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"orderer0-orderer-example-com","namespace":"org-orderer"},"spec":{"ports":[{"name":"orderer","port":7050,"targetPort":7050},{"name":"admin","port":7053,"targetPort":7053}],"selector":{"app":"orderer0"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-03-09T15:05:23Z"
+    name: orderer0-orderer-example-com
+    namespace: org-orderer
+    resourceVersion: "286936"
+    uid: f67c7545-a318-4210-9065-0a715c763c16
+  spec:
+    clusterIP: 10.43.191.21
+    clusterIPs:
+    - 10.43.191.21
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: orderer
+      port: 7050
+      protocol: TCP
+      targetPort: 7050
+    - name: admin
+      port: 7053
+      protocol: TCP
+      targetPort: 7053
+    selector:
+      app: orderer0
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  binaryData:
+    genesis.block: CiIaIDiNkMAe1pltbfZknVBCzZjyNu8aTpKBagzrTACGRa4dEsliCsZiCsNiCnwKXggBEAEaBgjapebBBiIOc3lzdGVtLWNoYW5uZWwqQDBjYTA0MmExMjg0ODMwMTdiZTk4ZGVmMzQzZjViZDMwMTdhM2Y5YTRiNTZlOWNlYWI5ZDM2NGE4OTJlMGY4ZWESGhIYMvLDw8KEIbRoGg2edL4aBbiTR3Y3V/QrEsJhCr9hErxhErMYCgdPcmRlcmVyEqcYEtYVCgpPcmRlcmVyT3JnEscVGpwUCgNNU1ASlBQSiRQShhQKCk9yZGVyZXJNU1ASxwYtLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ1BEQ0NBZUtnQXdJQkFnSVJBT1RyYmRVZWp6TC9yUFNCWVN3TU8yRXdDZ1lJS29aSXpqMEVBd0l3YVRFTApNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVVCZ05WQkFjVERWTmhiaUJHCmNtRnVZMmx6WTI4eEZEQVNCZ05WQkFvVEMyVjRZVzF3YkdVdVkyOXRNUmN3RlFZRFZRUURFdzVqWVM1bGVHRnQKY0d4bExtTnZiVEFlRncweE9EQTNNVEl5TURVNE5UaGFGdzB5T0RBM01Ea3lNRFU0TlRoYU1Ha3hDekFKQmdOVgpCQVlUQWxWVE1STXdFUVlEVlFRSUV3cERZV3hwWm05eWJtbGhNUll3RkFZRFZRUUhFdzFUWVc0Z1JuSmhibU5wCmMyTnZNUlF3RWdZRFZRUUtFd3RsZUdGdGNHeGxMbU52YlRFWE1CVUdBMVVFQXhNT1kyRXVaWGhoYlhCc1pTNWoKYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFURVhiNkovSHV5OGJVV3kvNnZ4SGdNUTNVTgpTSVh3MmpiUjZuTVZRYnBZZEhWRFl6TnB5R3hHUXhGek4rNWt4VVpVMnNYekM4SERmaGNuVVE3cWJHS0RvMjB3CmF6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3SUdDQ3NHQVFVRkJ3TUIKTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUJCOUxWZEtaa0IwQW5na2RWa2kvSDhlTkZ4UgpVSGZVd2d0d1JDcU9nOXdDTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFDYmtzUzBUdkNhT3VQZ1lQdnpBOUE5CnJRblV6TjVEQUVJbEsxUnBZdnIzWlFJZ2FmRlNmZ3crVkFHb2d6SnZxMVA1dThqWEtKTHlIbFhZR2YweFNmUFUKUGZ3PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiLLBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDS2pDQ0FkQ2dBd0lCQWdJUkFJZ3RLNHpYQlpsTU5tdFAzVlJuSE1jd0NnWUlLb1pJemowRUF3SXdhVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4RkRBU0JnTlZCQW9UQzJWNFlXMXdiR1V1WTI5dE1SY3dGUVlEVlFRREV3NWpZUzVsZUdGdApjR3hsTG1OdmJUQWVGdzB4T0RFd01qSXhPVEEyTURCYUZ3MHlPREV3TVRreE9UQTJNREJhTUdreEN6QUpCZ05WCkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaGJtTnAKYzJOdk1SUXdFZ1lEVlFRS0V3dGxlR0Z0Y0d4bExtTnZiVEVYTUJVR0ExVUVBeE1PWTJFdVpYaGhiWEJzWlM1agpiMjB3V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPUFFNQkJ3TkNBQVRLS2tHV0pybEZQcUdCTjNKT1QwbDhUMVNiClZrSG5sRGxGQko1Sko1WmhSSlBuekFRd0IyZVFSN0dhTWpIdU9sTUs5azhWSDRKNE04YTRPSVBNKzNsRm8yMHcKYXpBT0JnTlZIUThCQWY4RUJBTUNBYVl3SFFZRFZSMGxCQll3RkFZSUt3WUJCUVVIQXdJR0NDc0dBUVVGQndNQgpNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdLUVlEVlIwT0JDSUVJSWd0SzR6WEJabE1ObXRQM1ZSbkhNZHdSSlBuCnpBUXdCMmVRUjdHYU1qSHVPbE1LTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFEZTh5YTNMYkxrQmpSQ0FuMkkKcU5qQU9GekFOZExaZm13K1IxcTMvWFdBd1FJZ1J6WmszS0VLM1pIeUU5QlBBQWJ1amhGNSttK3hwV2ozUWc0MgpmakptWi9NPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCkIOCgRTSEEyEgZTSEEyNTZKzwYtLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ1F6Q0NBZW1nQXdJQkFnSVFKZmQ1dGxuWUtSb1I5TGx2SWJ3OGF6QUtCZ2dxaGtqT1BRUURBakJzTVFzdwpDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5CllXNWphWE5qYnpFVU1CSUdBMVVFQ2hNTFpYaGhiWEJzWlM1amIyMHhHakFZQmdOVkJBTVRFWFJzYzJOaExtVjQKWVcxd2JHVXVZMjl0TUI0WERURTRNRGN4TWpJd05UZzFPRm9YRFRJNE1EY3dPVEl3TlRnMU9Gb3diREVMTUFrRwpBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1ClkybHpZMjh4RkRBU0JnTlZCQW9UQzJWNFlXMXdiR1V1WTI5dE1Sb3dHQVlEVlFRREV4RjBiSE5qWVM1bGVHRnQKY0d4bExtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCQ1BHRUt3L3hhWEhNVnB6UVU0VApCanBQU2JzVUZKUXh6Sno4Zk94NmdYckw4Q3FRWUh4VXhXcUI2cS94ald6NFFXUGc5SXZKenIycWo2YUwwaU5LCnBqU2piVEJyTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQWdZSUt3WUIKQlFVSEF3RXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWdLSkNRdlExTFprd3VXdTVvWGdHWQpNaDB0NU5aZ1FlQ1pNYzRWTEp0UlpKb3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBUFJwWFBDVEhoTk1oWU5HCnBuR2pOUDh3S2o4TmdQeDFDZ2tLd1VoS1VndEdBaUFIeHBEWUIyWDFRWjNwcTFBOVgvZ0pWUkZQUVQ3S3pscHoKenhIK2RSTHNLQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KGgZBZG1pbnMiNAoGQWRtaW5zEioSIAgBEhwSCBIGCAESAggAGhASDgoKT3JkZXJlck1TUBABGgZBZG1pbnMiMwoHUmVhZGVycxIoEh4IARIaEggSBggBEgIIABoOEgwKCk9yZGVyZXJNU1AaBkFkbWlucyIzCgdXcml0ZXJzEigSHggBEhoSCBIGCAESAggAGg4SDAoKT3JkZXJlck1TUBoGQWRtaW5zKgZBZG1pbnMaIgoJQmF0Y2hTaXplEhUSCwgKEICAwDEYgIAgGgZBZG1pbnMaHgoMQmF0Y2hUaW1lb3V0Eg4SBAoCMnMaBkFkbWlucxofChNDaGFubmVsUmVzdHJpY3Rpb25zEggaBkFkbWlucxokCgxDYXBhYmlsaXRpZXMSFBIKCggKBFYyXzASABoGQWRtaW5zGiEKDUNvbnNlbnN1c1R5cGUSEBIGCgRzb2xvGgZBZG1pbnMiKgoPQmxvY2tWYWxpZGF0aW9uEhcSDQgDEgkKB1dyaXRlcnMaBkFkbWlucyIiCgdSZWFkZXJzEhcSDQgDEgkKB1JlYWRlcnMaBkFkbWlucyIiCgdXcml0ZXJzEhcSDQgDEgkKB1dyaXRlcnMaBkFkbWlucyIiCgZBZG1pbnMSGBIOCAMSCgoGQWRtaW5zEAIaBkFkbWlucyoGQWRtaW5zEr5GCgtDb25zb3J0aXVtcxKuRhLjRQoTTG9naXN0aWNzQ29uc29ydGl1bRLLRRKCFwoKRmFjdG9yeU1TUBLzFhrHFAoDTVNQEr8UErQUErEUCgpGYWN0b3J5TVNQEvMGLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNYekNDQWdTZ0F3SUJBZ0lSQUpLdUVyTGJnTDR4OS9uUkhpbncvYmd3Q2dZSUtvWkl6ajBFQXdJd2VURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhIREFhQmdOVkJBb1RFMjl5WkdWeVpYSXVaWGhoYlhCc1pTNWpiMjB4SHpBZEJnTlZCQU1UCkZtTmhMbTl5WkdWeVpYSXVaWGhoYlhCc1pTNWpiMjB3SGhjTk1qVXdOREV6TVRJd016QXdXaGNOTXpVd05ERXgKTVRJd016QXdXakI1TVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRRwpBMVVFQnhNTlUyRnVJRVp5WVc1amFYTmpiekVjTUJvR0ExVUVDaE1UYjNKa1pYSmxjaTVsZUdGdGNHeGxMbU52CmJURWZNQjBHQTFVRUF4TVdZMkV1YjNKa1pYSmxjaTVsZUdGdGNHeGxMbU52YlRCWk1CTUdCeXFHU000OUFnRUcKQ0NxR1NNNDlBd0VIQTBJQUJLY0tnNkNYdVk2bVcxOWdubEttSE12WWV3T2t4eFRtVU93bk1GdDRQQUdjWUwxdwovdFFVMGJXZk1QREFydW5naFVjY29hM0RNc05sZTVvdGFmbHlrWCtqYlRCck1BNEdBMVVkRHdFQi93UUVBd0lCCnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJS3dZQkJRVUhBd0V3RHdZRFZSMFRBUUgvQkFVd0F3RUIKL3pBcEJnTlZIUTRFSWdRZ1FLd1R6RVBZVVUzZzJnVitlYWs0MjZnM0hmeXB6SEpvM01ialR6RW1Ycjh3Q2dZSQpLb1pJemowRUF3SURTUUF3UmdJaEFNRnE1OURYYkdCWWozdUEwekRCU2VLVU5NSm9kTmpvQ1lJRzNLanNSUnErCkFpRUF5YUYxN2k4alJQQ3QxM1lwM0c2aHllMFhDQWNzZk15VHEvQ1MwZUVPTTBNPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiKiBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDSWpDQ0FjbWdBd0lCQWdJUkFLL3NZYkZxTVFNcFBKQnU0Q3BEZExjd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4SERBYUJnTlZCQW9URTJaaFkzUnZjbmt1WlhoaGJYQnNaUzVqYjIweEh6QWRCZ05WQkFNVApGbU5oTG1aaFkzUnZjbmt1WlhoaGJYQnNaUzVqYjIwd0hoY05NalV3TkRFek1USXdNekF3V2hjTk16VXdOREV4Ck1USXdNekF3V2pCZU1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUcKQTFVRUJ4TU5VMkZ1SUVaeVlXNWphWE5qYnpFZ01CNEdBMVVFQXd3WFFXUnRhVzVBWm1GamRHOXllUzVsZUdGdApjR3hsTG1OdmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJHK2VKbG5JWlVTMmtmSU9VbDRiCmEzZkU2czNlU2g1aXdKNjlCaFZLMEcyVFhZWWNsYTQzbGNNdHJ0Z05vNHlUOFFLMzRpdmUwTVNDeUp1dWU0MmIKQ0dpalRUQkxNQTRHQTFVZER3RUIvd1FFQXdJSGdEQU1CZ05WSFJNQkFmOEVBakFBTUNzR0ExVWRJd1FrTUNLQQpJRUNzRTh4RDJGRk40Tm9GZm5tcE9OdW9OeDM4cWN4eWFOekc0MDh4Smw2L01Bb0dDQ3FHU000OUJBTUNBMGNBCk1FUUNJRlcvVDdmUnQ1bk95aC9WMmthaXdTazhUd3hSRktHaSswcCsyc1ZtZ1hjY0FpQjU5WXphbzhLRkV0T0QKRlI2dmFnWWdzMGZkclZmOFI4bWd2ZEJ1NTF1ajJRPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQpCDgoEU0hBMhIGU0hBMjU2SvcGLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNZakNDQWdtZ0F3SUJBZ0lRTDhuS2J5MVpnUlRidkVrOXllQmNTekFLQmdncWhrak9QUVFEQWpCOE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RWNNQm9HQTFVRUNoTVRabUZqZEc5eWVTNWxlR0Z0Y0d4bExtTnZiVEVpTUNBR0ExVUVBeE1aCmRHeHpZMkV1Wm1GamRHOXllUzVsZUdGdGNHeGxMbU52YlRBZUZ3MHlOVEEwTVRNeE1qQXpNREJhRncwek5UQTAKTVRFeE1qQXpNREJhTUh3eEN6QUpCZ05WQkFZVEFsVlRNUk13RVFZRFZRUUlFd3BEWVd4cFptOXlibWxoTVJZdwpGQVlEVlFRSEV3MVRZVzRnUm5KaGJtTnBjMk52TVJ3d0dnWURWUVFLRXhObVlXTjBiM0o1TG1WNFlXMXdiR1V1ClkyOXRNU0l3SUFZRFZRUURFeGwwYkhOallTNW1ZV04wYjNKNUxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkkKemowQ0FRWUlLb1pJemowREFRY0RRZ0FFc0FjeXNqT01FMTJ5U0FLR0UzSjI2eGhKYjFncmtOSTB3UzRHTU83MApPb0R3OUxncEQwaTA1ekVDaVRSMlRGT0o0ZjU2K2NEVVBMZlNsWGp0YnNXNnpxTnRNR3N3RGdZRFZSMFBBUUgvCkJBUURBZ0dtTUIwR0ExVWRKUVFXTUJRR0NDc0dBUVVGQndNQ0JnZ3JCZ0VGQlFjREFUQVBCZ05WSFJNQkFmOEUKQlRBREFRSC9NQ2tHQTFVZERnUWlCQ0FmVU1qL0x2VWpzUU9ibmIzM2dWamYvakxkcitSSU54cTRSanFMa090bApUakFLQmdncWhrak9QUVFEQWdOSEFEQkVBaUJoeFQ2QW12MVVQNTJNZ1BKQlVTaG9OUGpVbCtsMmloOUlORG0xClZFRnpzZ0lnYW5XVmRSZnlCWXVkMGg5ZmdXZU5neUJaQ3lZMnlIL01aRFRKdTVMcnV4TT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQoaBkFkbWlucyI0CgZBZG1pbnMSKhIgCAESHBIIEgYIARICCAAaEBIOCgpGYWN0b3J5TVNQEAEaBkFkbWlucyI5CgtFbmRvcnNlbWVudBIqEiAIARIcEggSBggBEgIIABoQEg4KCkZhY3RvcnlNU1AQAxoGQWRtaW5zImEKB1JlYWRlcnMSVhJMCAESSBIQEg4IARICCAASAggBEgIIAhoQEg4KCkZhY3RvcnlNU1AQARoQEg4KCkZhY3RvcnlNU1AQAxoQEg4KCkZhY3RvcnlNU1AQAhoGQWRtaW5zIksKB1dyaXRlcnMSQBI2CAESMhIMEgoIARICCAASAggBGhASDgoKRmFjdG9yeU1TUBABGhASDgoKRmFjdG9yeU1TUBACGgZBZG1pbnMqBkFkbWlucxK1FwoMV2FyZWhvdXNlTVNQEqQXGuoUCgNNU1AS4hQS1xQS1BQKDFdhcmVob3VzZU1TUBL/Bi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDWHpDQ0FnU2dBd0lCQWdJUkFKS3VFckxiZ0w0eDkvblJIaW53L2Jnd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4SGpBY0JnTlZCQW9URlhkaGNtVm9iM1Z6WlM1bGVHRnRjR3hsTG1OdmJURWhNQjhHQTFVRQpBeE1ZWTJFdWQyRnlaV2h2ZFhObExtVjRZVzF3YkdVdVkyOXRNQjRYRFRJMU1EUXhNekV5TURNd01Gb1hEVE0xCk1EUXhNVEV5TURNd01Gb3dlVEVMTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXgKRmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1WTJselkyOHhIakFjQmdOVkJBb1RGWGRoY21Wb2IzVnpaUzVsZUdGdApjR3hsTG1OdmJURWhNQjhHQTFVRUF4TVlZMkV1ZDJGeVpXaHZkWE5sTG1WNFlXMXdiR1V1WTI5dE1Ga3dFd1lICktvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVwd3FEb0plNWpxWmJYMkNlVXFZY3k5aDdBNlRIRk9aUUdPZDEKc0FaMWd2WEQrMUJUUnRaOHc4Q3U2ZUNGUnh5aHJzY3l3bVZubWlzRitYSWY2TnQ1dnFOdE1Hc3dEZ1lEVlIwUApBUUgvQkFRREFnR21NQjBHQTFVZEpRUVdNQlFHQ0NzR0FRVUZCd01DQmdnckJnRUZCUWNEQVRBUEJnTlZIUk1CCkFmOEVCVEFEQVFIL01Da0dBMVVkRGdRaUJDQkFoWEF6OUVQT0t2Z3pUZ1YrZWF3NDI2ZzNIZnlwekhKbzNNYmoKVHpFbVhyT3dDZ1lJS29aSXpqMEVBd0lEU1FBd1JnSWhBTUZxNTlEWGJHQllqM3VBMHpEQlNlS1VOTUpvZE5qbwpDWUlHM0tqc1JScStBaUVBeWFGMTdpOGpSUEN0MTNZcDNHNmh5ZTBYQ0Fjc2ZNeVRxL0NTMGVFT00wTT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQoipgYtLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ0p6Q0NBYzZnQXdJQkFnSVFTUTZDN043dm1iYTVIOE85Y3Z2NlhqQUtCZ2dxaGtqT1BRUURBakI5TVFzdwpDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5CllXNWphWE5qYnpFZU1Cd0dBMVVFQ2hNVmQyRnlaV2h2ZFhObExtVjRZVzF3YkdVdVkyOXRNU0V3SHdZRFZRUUQKRXhoallTNTNZWEpsYUc5MWMyVXVaWGhoYlhCc1pTNWpiMjB3SGhjTk1qVXdOREV6TVRJd016QXdXaGNOTXpVdwpOREV4TVRJd016QXdXakJnTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXCk1CUUdBMVVFQnhNTlUyRnVJRVp5WVc1amFYTmpiekVrTUNJR0ExVUVBd3diUVdSdGFXNUFkMkZ5WldodmRYTmwKTG1WNFlXMXdiR1V1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRUU0MnA4TG0wUk1MaAorU2hSUk5vNy9LSXF1LzBQbktzemdhYXJQUGEvSVV5Z0Y5eXZ3Yi80dFk0L25xVTVwcnNkTDRENUUraTNKeVgrCkVzYXBPWW5EbEtOTk1Fc3dEZ1lEVlIwUEFRSC9CQVFEQWdlQU1Bd0dBMVVkRXdFQi93UUNNQUF3S3dZRFZSMGoKQkNRd0lvQWdyKzE1RXU4bFl4TkJISnZwMUxTQ09lNjVlc0l2V2ZaMm5IbC9BUkpDek9zd0NnWUlLb1pJemowRQpBd0lEUndBd1JBSWdjZjE3dmpLMnU1VnpJbHZjemR3cW9RZzQ0Q2xqVHcxazFTdElWT1VUdk13Q0lCVi9RM2RwCjI1clk1R0d2alZSdlBGV01GcmMyOTNEc3NqdUY1dkRWK2c5ZgotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCkIOCgRTSEEyEgZTSEEyNTZKiActLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ2JUQ0NBaE9nQXdJQkFnSVFkQ2pCcWVFb0xGTkM4eStWZnh4YkNUQUtCZ2dxaGtqT1BRUURBakNCZ0RFTApNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVVCZ05WQkFjVERWTmhiaUJHCmNtRnVZMmx6WTI4eEhqQWNCZ05WQkFvVEZYZGhjbVZvYjNWelpTNWxlR0Z0Y0d4bExtTnZiVEVrTUNJR0ExVUUKQXhNYmRHeHpZMkV1ZDJGeVpXaHZkWE5sTG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkxTURReE16RXlNRE13TUZvWApEVE0xTURReE1URXlNRE13TUZvd2dZQXhDekFKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5CmJtbGhNUll3RkFZRFZRUUhFdzFUWVc0Z1JuSmhibU5wYzJOdk1SNHdIQVlEVlFRS0V4VjNZWEpsYUc5MWMyVXUKWlhoaGJYQnNaUzVqYjIweEpEQWlCZ05WQkFNVEczUnNjMk5oTG5kaGNtVm9iM1Z6WlM1bGVHRnRjR3hsTG1OdgpiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCR0NnY1g5bUp5cXJ1a3huNjJCOVlPaWpDT1lRCit3MHRPK3pKQ3dpYmI4MTdJcCtvWGZPdXZzRXJKZldKZWxPc0dQRVhpYm1QaW44UHdPK3ozSE4zMW9pamJUQnIKTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQWdZSUt3WUJCUVVIQXdFdwpEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWdvNGR4YU1hdG5YeFYzNDZXcTlGMStGazJZNlBQClFzeWN3TjFaSy8vT2VEb3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBTnJGNFBOZktGRzlIbnhTRTJOUENNNWMKZ1EySUkyeWErWEl1VUlyVXZjVEhBaUFScG9iNGlidTJqUmxlK09tMHg5TlB0QkNPTi9USVFzQUR3TEtnMEd0bApWQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KGgZBZG1pbnMiNgoGQWRtaW5zEiwSIggBEh4SCBIGCAESAggAGhISEAoMV2FyZWhvdXNlTVNQEAEaBkFkbWlucyI7CgtFbmRvcnNlbWVudBIsEiIIARIeEggSBggBEgIIABoSEhAKDFdhcmVob3VzZU1TUBADGgZBZG1pbnMiZwoHUmVhZGVycxJcElIIARJOEhASDggBEgIIABICCAESAggCGhISEAoMV2FyZWhvdXNlTVNQEAEaEhIQCgxXYXJlaG91c2VNU1AQAxoSEhAKDFdhcmVob3VzZU1TUBACGgZBZG1pbnMiTwoHV3JpdGVycxJEEjoIARI2EgwSCggBEgIIABICCAEaEhIQCgxXYXJlaG91c2VNU1AQARoSEhAKDFdhcmVob3VzZU1TUBACGgZBZG1pbnMqBkFkbWlucxKwFgoJQ2xpZW50TVNQEqIWGv0TCgNNU1AS9RMS6hMS5xMKCUNsaWVudE1TUBLvBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDWHpDQ0FnU2dBd0lCQWdJUkFKS3VFckxiZ0w0eDkvblJIaW53L2Jnd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFZU1Cd0dBMVVFQXhNVgpZMkV1WTJ4cFpXNTBMbVY0WVcxd2JHVXVZMjl0TUI0WERUSTFNRFF4TXpFeU1ETXdNRm9YRFRNMU1EUXhNVEV5Ck1ETXdNRm93ZVRFTE1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlYKQkFjVERWTmhiaUJHY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFZQpNQndHQTFVRUF4TVZZMkV1WTJ4cFpXNTBMbVY0WVcxd2JHVXVZMjl0TUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJCnpqMERBUWNEUWdBRXB3cURvSmU1anFaYlgyQ2VVcVljeTloN0E2VEhGT1pRR09kMXNBWjFndlhEKzFCVFJ0WjgKdzhDdTZlQ0ZSeHlocnNjeXdtVm5taXNGK1hJZjZOdDV2cU50TUdzd0RnWURWUjBQQVFIL0JBUURBZ0dtTUIwRwpBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TUNCZ2dyQmdFRkJRY0RBVEFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQ2tHCkExVWREZ1FpQkNCQWhYQXo5RVBPS3ZnelRnVitlYXc0MjZnM0hmeXB6SEpvM01ialR6RW1Ycjh3Q2dZSUtvWkkKemowRUF3SURTUUF3UmdJaEFNRnE1OURYYkdCWWozdUEwekRCU2VLVU5NSm9kTmpvQ1lJRzNLanNSUnErQWlFQQp5YUYxN2k4alJQQ3QxM1lwM0c2aHllMFhDQWNzZk15VHEvQ1MwZUVPTTBNPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiLhBS0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDSWpDQ0FjbWdBd0lCQWdJUkFLL3NZYkZxTVFNcFBKQnU0Q3BEZExjd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFZU1Cd0dBMVVFQXhNVgpZMkV1WTJ4cFpXNTBMbVY0WVcxd2JHVXVZMjl0TUI0WERUSTFNRFF4TXpFeU1ETXdNRm9YRFRNMU1EUXhNVEV5Ck1ETXdNRm93WFRFTE1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlYKQkFjVERWTmhiaUJHY21GdVkybHpZMjh4SVRBZkJnTlZCQU1NR0VGa2JXbHVRR05zYVdWdWRDNWxlR0Z0Y0d4bApMbU52YlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkcrZUpsbklaVVMya2ZJT1VsNGJhM2ZFCjZzM2VTaDVpd0o2OUJoVkswRzJUWFlZY2xhNDNsY010cnRnTm80eVQ4UUszNGl2ZTBNU0N5SnV1ZTQyYkNHaWoKVFRCTE1Bb0dDQ3FHU000OUJBTUNBMGdBTUVVQ0lRQ3Y3R0d4YWpFREtUeVFidUFxUTNTM01Bb0dDQ3FHU000OQpCQU1DQW9Bd2VERGZSdDVuT3loL1Yya2Fpd1NrOFR3eFJGS0dpKzBwKzJzVm1nWGNjQWlCNTlZemFvOEtGRXQrCkZSNnZhZ1lnczBmZHJWZjhSOG1ndmRCdTUxdWoyUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KQg4KBFNIQTISBlNIQTI1NkrzBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDWURDQ0FnYWdBd0lCQWdJUkFJRVYxbGFYYWFEV1FkeDhadllRSjZrd0NnWUlLb1pJemowRUF3SXdlakVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFaE1COEdBMVVFQXhNWQpkR3h6WTJFdVkyeHBaVzUwTG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkxTURReE16RXlNRE13TUZvWERUTTFNRFF4Ck1URXlNRE13TUZvd2VqRUxNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVUKQmdOVkJBY1REVk5oYmlCR2NtRnVZMmx6WTI4eEd6QVpCZ05WQkFvVEVtTnNhV1Z1ZEM1bGVHRnRjR3hsTG1OdgpiVEVoTUI4R0ExVUVBeE1ZZEd4elkyRXVZMnhwWlc1MExtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDCkFRWUlLb1pJemowREFRY0RRZ0FFK1JHcmkzRUJxdzZ0Q3krRE9FUGM5cXp0VGk2WDZvb1VSalh2dmJRdWlZVGoKQnE3a3hTOEJOV0RZOXRkTGRxRG9LOGdYSTNrajJlZ1JYK0hCaFQ5N0dxTnRNR3N3RGdZRFZSMFBBUUgvQkFRRApBZ0dtTUIwR0ExVWRKUVFXTUJRR0NDc0dBUVVGQndNQ0JnZ3JCZ0VGQlFjREFUQVBCZ05WSFJNQkFmOEVCVEFECkFRSC9NQ2tHQTFVZERnUWlCQ0F6aE5nTjVzaitvNXlXS0p5VDJmMjVYNDBHcTZoUTNnc3oycHlPZS9aMXFUQUsKQmdncWhrak9QUVFEQWdOSUFEQkZBaUJiSHQxZGkwSmtMQ2l1dHVSU2xmNE9SOWJxVnZnVjVCTm1EVzZXNTVVYwpBd0loQU85aUZKNEsyUDlFS29LdHFKdllDYUxJa2Z4QmlVam8zOFhXZy93NXFwZVQKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQoaBkFkbWlucyJJCgdXcml0ZXJzEj4SNAgBEjASDBIKCAESAggAEgIIARoPEg0KCUNsaWVudE1TUBABGg8SDQoJQ2xpZW50TVNQEAIaBkFkbWlucyIzCgZBZG1pbnMSKRIfCAESGxIIEgYIARICCAAaDxINCglDbGllbnRNU1AQARoGQWRtaW5zIjgKC0VuZG9yc2VtZW50EikSHwgBEhsSCBIGCAESAggAGg8SDQoJQ2xpZW50TVNQEAMaBkFkbWlucyJeCgdSZWFkZXJzElMSSQgBEkUSEBIOCAESAggAEgIIARICCAIaDxINCglDbGllbnRNU1AQARoPEg0KCUNsaWVudE1TUBADGg8SDQoJQ2xpZW50TVNQEAIaBkFkbWlucyoGQWRtaW5zGkAKFUNoYW5uZWxDcmVhdGlvblBvbGljeRInEgwIAxIICgZBZG1pbnMaFy9DaGFubmVsL09yZGVyZXIvQWRtaW5zKhcvQ2hhbm5lbC9PcmRlcmVyL0FkbWlucyItCgZBZG1pbnMSIxIICAESBBICEgAaFy9DaGFubmVsL09yZGVyZXIvQWRtaW5zKhcvQ2hhbm5lbC9PcmRlcmVyL0FkbWlucxomChBIYXNoaW5nQWxnb3JpdGhtEhISCAoGU0hBMjU2GgZBZG1pbnMaLQoZQmxvY2tEYXRhSGFzaGluZ1N0cnVjdHVyZRIQEgYI/////w8aBkFkbWlucxpSChBPcmRlcmVyQWRkcmVzc2VzEj4SIwohb3JkZXJlcjAub3JkZXJlci5leGFtcGxlLmNvbTo3MDUwGhcvQ2hhbm5lbC9PcmRlcmVyL0FkbWlucxokCgxDYXBhYmlsaXRpZXMSFBIKCggKBFYyXzASABoGQWRtaW5zIiIKBkFkbWlucxIYEg4IAxIKCgZBZG1pbnMQAhoGQWRtaW5zIiIKB1JlYWRlcnMSFxINCAMSCQoHUmVhZGVycxoGQWRtaW5zIiIKB1dyaXRlcnMSFxINCAMSCQoHV3JpdGVycxoGQWRtaW5zKgZBZG1pbnMaDgoECgIKAAoACgAKAAoA
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","binaryData":{"genesis.block":"CiIaIDiNkMAe1pltbfZknVBCzZjyNu8aTpKBagzrTACGRa4dEsliCsZiCsNiCnwKXggBEAEaBgjapebBBiIOc3lzdGVtLWNoYW5uZWwqQDBjYTA0MmExMjg0ODMwMTdiZTk4ZGVmMzQzZjViZDMwMTdhM2Y5YTRiNTZlOWNlYWI5ZDM2NGE4OTJlMGY4ZWESGhIYMvLDw8KEIbRoGg2edL4aBbiTR3Y3V/QrEsJhCr9hErxhErMYCgdPcmRlcmVyEqcYEtYVCgpPcmRlcmVyT3JnEscVGpwUCgNNU1ASlBQSiRQShhQKCk9yZGVyZXJNU1ASxwYtLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ1BEQ0NBZUtnQXdJQkFnSVJBT1RyYmRVZWp6TC9yUFNCWVN3TU8yRXdDZ1lJS29aSXpqMEVBd0l3YVRFTApNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVVCZ05WQkFjVERWTmhiaUJHCmNtRnVZMmx6WTI4eEZEQVNCZ05WQkFvVEMyVjRZVzF3YkdVdVkyOXRNUmN3RlFZRFZRUURFdzVqWVM1bGVHRnQKY0d4bExtTnZiVEFlRncweE9EQTNNVEl5TURVNE5UaGFGdzB5T0RBM01Ea3lNRFU0TlRoYU1Ha3hDekFKQmdOVgpCQVlUQWxWVE1STXdFUVlEVlFRSUV3cERZV3hwWm05eWJtbGhNUll3RkFZRFZRUUhFdzFUWVc0Z1JuSmhibU5wCmMyTnZNUlF3RWdZRFZRUUtFd3RsZUdGdGNHeGxMbU52YlRFWE1CVUdBMVVFQXhNT1kyRXVaWGhoYlhCc1pTNWoKYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFURVhiNkovSHV5OGJVV3kvNnZ4SGdNUTNVTgpTSVh3MmpiUjZuTVZRYnBZZEhWRFl6TnB5R3hHUXhGek4rNWt4VVpVMnNYekM4SERmaGNuVVE3cWJHS0RvMjB3CmF6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3SUdDQ3NHQVFVRkJ3TUIKTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUJCOUxWZEtaa0IwQW5na2RWa2kvSDhlTkZ4UgpVSGZVd2d0d1JDcU9nOXdDTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFDYmtzUzBUdkNhT3VQZ1lQdnpBOUE5CnJRblV6TjVEQUVJbEsxUnBZdnIzWlFJZ2FmRlNmZ3crVkFHb2d6SnZxMVA1dThqWEtKTHlIbFhZR2YweFNmUFUKUGZ3PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiLLBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDS2pDQ0FkQ2dBd0lCQWdJUkFJZ3RLNHpYQlpsTU5tdFAzVlJuSE1jd0NnWUlLb1pJemowRUF3SXdhVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4RkRBU0JnTlZCQW9UQzJWNFlXMXdiR1V1WTI5dE1SY3dGUVlEVlFRREV3NWpZUzVsZUdGdApjR3hsTG1OdmJUQWVGdzB4T0RFd01qSXhPVEEyTURCYUZ3MHlPREV3TVRreE9UQTJNREJhTUdreEN6QUpCZ05WCkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaGJtTnAKYzJOdk1SUXdFZ1lEVlFRS0V3dGxlR0Z0Y0d4bExtTnZiVEVYTUJVR0ExVUVBeE1PWTJFdVpYaGhiWEJzWlM1agpiMjB3V1RBVEJnY3Foa2pPUFFJQkJnZ3Foa2pPUFFNQkJ3TkNBQVRLS2tHV0pybEZQcUdCTjNKT1QwbDhUMVNiClZrSG5sRGxGQko1Sko1WmhSSlBuekFRd0IyZVFSN0dhTWpIdU9sTUs5azhWSDRKNE04YTRPSVBNKzNsRm8yMHcKYXpBT0JnTlZIUThCQWY4RUJBTUNBYVl3SFFZRFZSMGxCQll3RkFZSUt3WUJCUVVIQXdJR0NDc0dBUVVGQndNQgpNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdLUVlEVlIwT0JDSUVJSWd0SzR6WEJabE1ObXRQM1ZSbkhNZHdSSlBuCnpBUXdCMmVRUjdHYU1qSHVPbE1LTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFEZTh5YTNMYkxrQmpSQ0FuMkkKcU5qQU9GekFOZExaZm13K1IxcTMvWFdBd1FJZ1J6WmszS0VLM1pIeUU5QlBBQWJ1amhGNSttK3hwV2ozUWc0MgpmakptWi9NPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCkIOCgRTSEEyEgZTSEEyNTZKzwYtLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ1F6Q0NBZW1nQXdJQkFnSVFKZmQ1dGxuWUtSb1I5TGx2SWJ3OGF6QUtCZ2dxaGtqT1BRUURBakJzTVFzdwpDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5CllXNWphWE5qYnpFVU1CSUdBMVVFQ2hNTFpYaGhiWEJzWlM1amIyMHhHakFZQmdOVkJBTVRFWFJzYzJOaExtVjQKWVcxd2JHVXVZMjl0TUI0WERURTRNRGN4TWpJd05UZzFPRm9YRFRJNE1EY3dPVEl3TlRnMU9Gb3diREVMTUFrRwpBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1ClkybHpZMjh4RkRBU0JnTlZCQW9UQzJWNFlXMXdiR1V1WTI5dE1Sb3dHQVlEVlFRREV4RjBiSE5qWVM1bGVHRnQKY0d4bExtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCQ1BHRUt3L3hhWEhNVnB6UVU0VApCanBQU2JzVUZKUXh6Sno4Zk94NmdYckw4Q3FRWUh4VXhXcUI2cS94ald6NFFXUGc5SXZKenIycWo2YUwwaU5LCnBqU2piVEJyTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQWdZSUt3WUIKQlFVSEF3RXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWdLSkNRdlExTFprd3VXdTVvWGdHWQpNaDB0NU5aZ1FlQ1pNYzRWTEp0UlpKb3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBUFJwWFBDVEhoTk1oWU5HCnBuR2pOUDh3S2o4TmdQeDFDZ2tLd1VoS1VndEdBaUFIeHBEWUIyWDFRWjNwcTFBOVgvZ0pWUkZQUVQ3S3pscHoKenhIK2RSTHNLQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KGgZBZG1pbnMiNAoGQWRtaW5zEioSIAgBEhwSCBIGCAESAggAGhASDgoKT3JkZXJlck1TUBABGgZBZG1pbnMiMwoHUmVhZGVycxIoEh4IARIaEggSBggBEgIIABoOEgwKCk9yZGVyZXJNU1AaBkFkbWlucyIzCgdXcml0ZXJzEigSHggBEhoSCBIGCAESAggAGg4SDAoKT3JkZXJlck1TUBoGQWRtaW5zKgZBZG1pbnMaIgoJQmF0Y2hTaXplEhUSCwgKEICAwDEYgIAgGgZBZG1pbnMaHgoMQmF0Y2hUaW1lb3V0Eg4SBAoCMnMaBkFkbWlucxofChNDaGFubmVsUmVzdHJpY3Rpb25zEggaBkFkbWlucxokCgxDYXBhYmlsaXRpZXMSFBIKCggKBFYyXzASABoGQWRtaW5zGiEKDUNvbnNlbnN1c1R5cGUSEBIGCgRzb2xvGgZBZG1pbnMiKgoPQmxvY2tWYWxpZGF0aW9uEhcSDQgDEgkKB1dyaXRlcnMaBkFkbWlucyIiCgdSZWFkZXJzEhcSDQgDEgkKB1JlYWRlcnMaBkFkbWlucyIiCgdXcml0ZXJzEhcSDQgDEgkKB1dyaXRlcnMaBkFkbWlucyIiCgZBZG1pbnMSGBIOCAMSCgoGQWRtaW5zEAIaBkFkbWlucyoGQWRtaW5zEr5GCgtDb25zb3J0aXVtcxKuRhLjRQoTTG9naXN0aWNzQ29uc29ydGl1bRLLRRKCFwoKRmFjdG9yeU1TUBLzFhrHFAoDTVNQEr8UErQUErEUCgpGYWN0b3J5TVNQEvMGLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNYekNDQWdTZ0F3SUJBZ0lSQUpLdUVyTGJnTDR4OS9uUkhpbncvYmd3Q2dZSUtvWkl6ajBFQXdJd2VURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhIREFhQmdOVkJBb1RFMjl5WkdWeVpYSXVaWGhoYlhCc1pTNWpiMjB4SHpBZEJnTlZCQU1UCkZtTmhMbTl5WkdWeVpYSXVaWGhoYlhCc1pTNWpiMjB3SGhjTk1qVXdOREV6TVRJd016QXdXaGNOTXpVd05ERXgKTVRJd016QXdXakI1TVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRRwpBMVVFQnhNTlUyRnVJRVp5WVc1amFYTmpiekVjTUJvR0ExVUVDaE1UYjNKa1pYSmxjaTVsZUdGdGNHeGxMbU52CmJURWZNQjBHQTFVRUF4TVdZMkV1YjNKa1pYSmxjaTVsZUdGdGNHeGxMbU52YlRCWk1CTUdCeXFHU000OUFnRUcKQ0NxR1NNNDlBd0VIQTBJQUJLY0tnNkNYdVk2bVcxOWdubEttSE12WWV3T2t4eFRtVU93bk1GdDRQQUdjWUwxdwovdFFVMGJXZk1QREFydW5naFVjY29hM0RNc05sZTVvdGFmbHlrWCtqYlRCck1BNEdBMVVkRHdFQi93UUVBd0lCCnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJS3dZQkJRVUhBd0V3RHdZRFZSMFRBUUgvQkFVd0F3RUIKL3pBcEJnTlZIUTRFSWdRZ1FLd1R6RVBZVVUzZzJnVitlYWs0MjZnM0hmeXB6SEpvM01ialR6RW1Ycjh3Q2dZSQpLb1pJemowRUF3SURTUUF3UmdJaEFNRnE1OURYYkdCWWozdUEwekRCU2VLVU5NSm9kTmpvQ1lJRzNLanNSUnErCkFpRUF5YUYxN2k4alJQQ3QxM1lwM0c2aHllMFhDQWNzZk15VHEvQ1MwZUVPTTBNPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiKiBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDSWpDQ0FjbWdBd0lCQWdJUkFLL3NZYkZxTVFNcFBKQnU0Q3BEZExjd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4SERBYUJnTlZCQW9URTJaaFkzUnZjbmt1WlhoaGJYQnNaUzVqYjIweEh6QWRCZ05WQkFNVApGbU5oTG1aaFkzUnZjbmt1WlhoaGJYQnNaUzVqYjIwd0hoY05NalV3TkRFek1USXdNekF3V2hjTk16VXdOREV4Ck1USXdNekF3V2pCZU1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUcKQTFVRUJ4TU5VMkZ1SUVaeVlXNWphWE5qYnpFZ01CNEdBMVVFQXd3WFFXUnRhVzVBWm1GamRHOXllUzVsZUdGdApjR3hsTG1OdmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJHK2VKbG5JWlVTMmtmSU9VbDRiCmEzZkU2czNlU2g1aXdKNjlCaFZLMEcyVFhZWWNsYTQzbGNNdHJ0Z05vNHlUOFFLMzRpdmUwTVNDeUp1dWU0MmIKQ0dpalRUQkxNQTRHQTFVZER3RUIvd1FFQXdJSGdEQU1CZ05WSFJNQkFmOEVBakFBTUNzR0ExVWRJd1FrTUNLQQpJRUNzRTh4RDJGRk40Tm9GZm5tcE9OdW9OeDM4cWN4eWFOekc0MDh4Smw2L01Bb0dDQ3FHU000OUJBTUNBMGNBCk1FUUNJRlcvVDdmUnQ1bk95aC9WMmthaXdTazhUd3hSRktHaSswcCsyc1ZtZ1hjY0FpQjU5WXphbzhLRkV0T0QKRlI2dmFnWWdzMGZkclZmOFI4bWd2ZEJ1NTF1ajJRPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQpCDgoEU0hBMhIGU0hBMjU2SvcGLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNZakNDQWdtZ0F3SUJBZ0lRTDhuS2J5MVpnUlRidkVrOXllQmNTekFLQmdncWhrak9QUVFEQWpCOE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RWNNQm9HQTFVRUNoTVRabUZqZEc5eWVTNWxlR0Z0Y0d4bExtTnZiVEVpTUNBR0ExVUVBeE1aCmRHeHpZMkV1Wm1GamRHOXllUzVsZUdGdGNHeGxMbU52YlRBZUZ3MHlOVEEwTVRNeE1qQXpNREJhRncwek5UQTAKTVRFeE1qQXpNREJhTUh3eEN6QUpCZ05WQkFZVEFsVlRNUk13RVFZRFZRUUlFd3BEWVd4cFptOXlibWxoTVJZdwpGQVlEVlFRSEV3MVRZVzRnUm5KaGJtTnBjMk52TVJ3d0dnWURWUVFLRXhObVlXTjBiM0o1TG1WNFlXMXdiR1V1ClkyOXRNU0l3SUFZRFZRUURFeGwwYkhOallTNW1ZV04wYjNKNUxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkkKemowQ0FRWUlLb1pJemowREFRY0RRZ0FFc0FjeXNqT01FMTJ5U0FLR0UzSjI2eGhKYjFncmtOSTB3UzRHTU83MApPb0R3OUxncEQwaTA1ekVDaVRSMlRGT0o0ZjU2K2NEVVBMZlNsWGp0YnNXNnpxTnRNR3N3RGdZRFZSMFBBUUgvCkJBUURBZ0dtTUIwR0ExVWRKUVFXTUJRR0NDc0dBUVVGQndNQ0JnZ3JCZ0VGQlFjREFUQVBCZ05WSFJNQkFmOEUKQlRBREFRSC9NQ2tHQTFVZERnUWlCQ0FmVU1qL0x2VWpzUU9ibmIzM2dWamYvakxkcitSSU54cTRSanFMa090bApUakFLQmdncWhrak9QUVFEQWdOSEFEQkVBaUJoeFQ2QW12MVVQNTJNZ1BKQlVTaG9OUGpVbCtsMmloOUlORG0xClZFRnpzZ0lnYW5XVmRSZnlCWXVkMGg5ZmdXZU5neUJaQ3lZMnlIL01aRFRKdTVMcnV4TT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQoaBkFkbWlucyI0CgZBZG1pbnMSKhIgCAESHBIIEgYIARICCAAaEBIOCgpGYWN0b3J5TVNQEAEaBkFkbWlucyI5CgtFbmRvcnNlbWVudBIqEiAIARIcEggSBggBEgIIABoQEg4KCkZhY3RvcnlNU1AQAxoGQWRtaW5zImEKB1JlYWRlcnMSVhJMCAESSBIQEg4IARICCAASAggBEgIIAhoQEg4KCkZhY3RvcnlNU1AQARoQEg4KCkZhY3RvcnlNU1AQAxoQEg4KCkZhY3RvcnlNU1AQAhoGQWRtaW5zIksKB1dyaXRlcnMSQBI2CAESMhIMEgoIARICCAASAggBGhASDgoKRmFjdG9yeU1TUBABGhASDgoKRmFjdG9yeU1TUBACGgZBZG1pbnMqBkFkbWlucxK1FwoMV2FyZWhvdXNlTVNQEqQXGuoUCgNNU1AS4hQS1xQS1BQKDFdhcmVob3VzZU1TUBL/Bi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDWHpDQ0FnU2dBd0lCQWdJUkFKS3VFckxiZ0w0eDkvblJIaW53L2Jnd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4SGpBY0JnTlZCQW9URlhkaGNtVm9iM1Z6WlM1bGVHRnRjR3hsTG1OdmJURWhNQjhHQTFVRQpBeE1ZWTJFdWQyRnlaV2h2ZFhObExtVjRZVzF3YkdVdVkyOXRNQjRYRFRJMU1EUXhNekV5TURNd01Gb1hEVE0xCk1EUXhNVEV5TURNd01Gb3dlVEVMTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXgKRmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1WTJselkyOHhIakFjQmdOVkJBb1RGWGRoY21Wb2IzVnpaUzVsZUdGdApjR3hsTG1OdmJURWhNQjhHQTFVRUF4TVlZMkV1ZDJGeVpXaHZkWE5sTG1WNFlXMXdiR1V1WTI5dE1Ga3dFd1lICktvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVwd3FEb0plNWpxWmJYMkNlVXFZY3k5aDdBNlRIRk9aUUdPZDEKc0FaMWd2WEQrMUJUUnRaOHc4Q3U2ZUNGUnh5aHJzY3l3bVZubWlzRitYSWY2TnQ1dnFOdE1Hc3dEZ1lEVlIwUApBUUgvQkFRREFnR21NQjBHQTFVZEpRUVdNQlFHQ0NzR0FRVUZCd01DQmdnckJnRUZCUWNEQVRBUEJnTlZIUk1CCkFmOEVCVEFEQVFIL01Da0dBMVVkRGdRaUJDQkFoWEF6OUVQT0t2Z3pUZ1YrZWF3NDI2ZzNIZnlwekhKbzNNYmoKVHpFbVhyT3dDZ1lJS29aSXpqMEVBd0lEU1FBd1JnSWhBTUZxNTlEWGJHQllqM3VBMHpEQlNlS1VOTUpvZE5qbwpDWUlHM0tqc1JScStBaUVBeWFGMTdpOGpSUEN0MTNZcDNHNmh5ZTBYQ0Fjc2ZNeVRxL0NTMGVFT00wTT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQoipgYtLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ0p6Q0NBYzZnQXdJQkFnSVFTUTZDN043dm1iYTVIOE85Y3Z2NlhqQUtCZ2dxaGtqT1BRUURBakI5TVFzdwpDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTlUyRnVJRVp5CllXNWphWE5qYnpFZU1Cd0dBMVVFQ2hNVmQyRnlaV2h2ZFhObExtVjRZVzF3YkdVdVkyOXRNU0V3SHdZRFZRUUQKRXhoallTNTNZWEpsYUc5MWMyVXVaWGhoYlhCc1pTNWpiMjB3SGhjTk1qVXdOREV6TVRJd016QXdXaGNOTXpVdwpOREV4TVRJd016QXdXakJnTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXCk1CUUdBMVVFQnhNTlUyRnVJRVp5WVc1amFYTmpiekVrTUNJR0ExVUVBd3diUVdSdGFXNUFkMkZ5WldodmRYTmwKTG1WNFlXMXdiR1V1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRUU0MnA4TG0wUk1MaAorU2hSUk5vNy9LSXF1LzBQbktzemdhYXJQUGEvSVV5Z0Y5eXZ3Yi80dFk0L25xVTVwcnNkTDRENUUraTNKeVgrCkVzYXBPWW5EbEtOTk1Fc3dEZ1lEVlIwUEFRSC9CQVFEQWdlQU1Bd0dBMVVkRXdFQi93UUNNQUF3S3dZRFZSMGoKQkNRd0lvQWdyKzE1RXU4bFl4TkJISnZwMUxTQ09lNjVlc0l2V2ZaMm5IbC9BUkpDek9zd0NnWUlLb1pJemowRQpBd0lEUndBd1JBSWdjZjE3dmpLMnU1VnpJbHZjemR3cW9RZzQ0Q2xqVHcxazFTdElWT1VUdk13Q0lCVi9RM2RwCjI1clk1R0d2alZSdlBGV01GcmMyOTNEc3NqdUY1dkRWK2c5ZgotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCkIOCgRTSEEyEgZTSEEyNTZKiActLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ2JUQ0NBaE9nQXdJQkFnSVFkQ2pCcWVFb0xGTkM4eStWZnh4YkNUQUtCZ2dxaGtqT1BRUURBakNCZ0RFTApNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVVCZ05WQkFjVERWTmhiaUJHCmNtRnVZMmx6WTI4eEhqQWNCZ05WQkFvVEZYZGhjbVZvYjNWelpTNWxlR0Z0Y0d4bExtTnZiVEVrTUNJR0ExVUUKQXhNYmRHeHpZMkV1ZDJGeVpXaHZkWE5sTG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkxTURReE16RXlNRE13TUZvWApEVE0xTURReE1URXlNRE13TUZvd2dZQXhDekFKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5CmJtbGhNUll3RkFZRFZRUUhFdzFUWVc0Z1JuSmhibU5wYzJOdk1SNHdIQVlEVlFRS0V4VjNZWEpsYUc5MWMyVXUKWlhoaGJYQnNaUzVqYjIweEpEQWlCZ05WQkFNVEczUnNjMk5oTG5kaGNtVm9iM1Z6WlM1bGVHRnRjR3hsTG1OdgpiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCR0NnY1g5bUp5cXJ1a3huNjJCOVlPaWpDT1lRCit3MHRPK3pKQ3dpYmI4MTdJcCtvWGZPdXZzRXJKZldKZWxPc0dQRVhpYm1QaW44UHdPK3ozSE4zMW9pamJUQnIKTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQWdZSUt3WUJCUVVIQXdFdwpEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWdvNGR4YU1hdG5YeFYzNDZXcTlGMStGazJZNlBQClFzeWN3TjFaSy8vT2VEb3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBTnJGNFBOZktGRzlIbnhTRTJOUENNNWMKZ1EySUkyeWErWEl1VUlyVXZjVEhBaUFScG9iNGlidTJqUmxlK09tMHg5TlB0QkNPTi9USVFzQUR3TEtnMEd0bApWQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KGgZBZG1pbnMiNgoGQWRtaW5zEiwSIggBEh4SCBIGCAESAggAGhISEAoMV2FyZWhvdXNlTVNQEAEaBkFkbWlucyI7CgtFbmRvcnNlbWVudBIsEiIIARIeEggSBggBEgIIABoSEhAKDFdhcmVob3VzZU1TUBADGgZBZG1pbnMiZwoHUmVhZGVycxJcElIIARJOEhASDggBEgIIABICCAESAggCGhISEAoMV2FyZWhvdXNlTVNQEAEaEhIQCgxXYXJlaG91c2VNU1AQAxoSEhAKDFdhcmVob3VzZU1TUBACGgZBZG1pbnMiTwoHV3JpdGVycxJEEjoIARI2EgwSCggBEgIIABICCAEaEhIQCgxXYXJlaG91c2VNU1AQARoSEhAKDFdhcmVob3VzZU1TUBACGgZBZG1pbnMqBkFkbWlucxKwFgoJQ2xpZW50TVNQEqIWGv0TCgNNU1AS9RMS6hMS5xMKCUNsaWVudE1TUBLvBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDWHpDQ0FnU2dBd0lCQWdJUkFKS3VFckxiZ0w0eDkvblJIaW53L2Jnd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFZU1Cd0dBMVVFQXhNVgpZMkV1WTJ4cFpXNTBMbVY0WVcxd2JHVXVZMjl0TUI0WERUSTFNRFF4TXpFeU1ETXdNRm9YRFRNMU1EUXhNVEV5Ck1ETXdNRm93ZVRFTE1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlYKQkFjVERWTmhiaUJHY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFZQpNQndHQTFVRUF4TVZZMkV1WTJ4cFpXNTBMbVY0WVcxd2JHVXVZMjl0TUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJCnpqMERBUWNEUWdBRXB3cURvSmU1anFaYlgyQ2VVcVljeTloN0E2VEhGT1pRR09kMXNBWjFndlhEKzFCVFJ0WjgKdzhDdTZlQ0ZSeHlocnNjeXdtVm5taXNGK1hJZjZOdDV2cU50TUdzd0RnWURWUjBQQVFIL0JBUURBZ0dtTUIwRwpBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TUNCZ2dyQmdFRkJRY0RBVEFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQ2tHCkExVWREZ1FpQkNCQWhYQXo5RVBPS3ZnelRnVitlYXc0MjZnM0hmeXB6SEpvM01ialR6RW1Ycjh3Q2dZSUtvWkkKemowRUF3SURTUUF3UmdJaEFNRnE1OURYYkdCWWozdUEwekRCU2VLVU5NSm9kTmpvQ1lJRzNLanNSUnErQWlFQQp5YUYxN2k4alJQQ3QxM1lwM0c2aHllMFhDQWNzZk15VHEvQ1MwZUVPTTBNPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiLhBS0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDSWpDQ0FjbWdBd0lCQWdJUkFLL3NZYkZxTVFNcFBKQnU0Q3BEZExjd0NnWUlLb1pJemowRUF3SXdlVEVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFZU1Cd0dBMVVFQXhNVgpZMkV1WTJ4cFpXNTBMbVY0WVcxd2JHVXVZMjl0TUI0WERUSTFNRFF4TXpFeU1ETXdNRm9YRFRNMU1EUXhNVEV5Ck1ETXdNRm93WFRFTE1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlYKQkFjVERWTmhiaUJHY21GdVkybHpZMjh4SVRBZkJnTlZCQU1NR0VGa2JXbHVRR05zYVdWdWRDNWxlR0Z0Y0d4bApMbU52YlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkcrZUpsbklaVVMya2ZJT1VsNGJhM2ZFCjZzM2VTaDVpd0o2OUJoVkswRzJUWFlZY2xhNDNsY010cnRnTm80eVQ4UUszNGl2ZTBNU0N5SnV1ZTQyYkNHaWoKVFRCTE1Bb0dDQ3FHU000OUJBTUNBMGdBTUVVQ0lRQ3Y3R0d4YWpFREtUeVFidUFxUTNTM01Bb0dDQ3FHU000OQpCQU1DQW9Bd2VERGZSdDVuT3loL1Yya2Fpd1NrOFR3eFJGS0dpKzBwKzJzVm1nWGNjQWlCNTlZemFvOEtGRXQrCkZSNnZhZ1lnczBmZHJWZjhSOG1ndmRCdTUxdWoyUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KQg4KBFNIQTISBlNIQTI1NkrzBi0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQpNSUlDWURDQ0FnYWdBd0lCQWdJUkFJRVYxbGFYYWFEV1FkeDhadllRSjZrd0NnWUlLb1pJemowRUF3SXdlakVMCk1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkcKY21GdVkybHpZMjh4R3pBWkJnTlZCQW9URW1Oc2FXVnVkQzVsZUdGdGNHeGxMbU52YlRFaE1COEdBMVVFQXhNWQpkR3h6WTJFdVkyeHBaVzUwTG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkxTURReE16RXlNRE13TUZvWERUTTFNRFF4Ck1URXlNRE13TUZvd2VqRUxNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVUKQmdOVkJBY1REVk5oYmlCR2NtRnVZMmx6WTI4eEd6QVpCZ05WQkFvVEVtTnNhV1Z1ZEM1bGVHRnRjR3hsTG1OdgpiVEVoTUI4R0ExVUVBeE1ZZEd4elkyRXVZMnhwWlc1MExtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDCkFRWUlLb1pJemowREFRY0RRZ0FFK1JHcmkzRUJxdzZ0Q3krRE9FUGM5cXp0VGk2WDZvb1VSalh2dmJRdWlZVGoKQnE3a3hTOEJOV0RZOXRkTGRxRG9LOGdYSTNrajJlZ1JYK0hCaFQ5N0dxTnRNR3N3RGdZRFZSMFBBUUgvQkFRRApBZ0dtTUIwR0ExVWRKUVFXTUJRR0NDc0dBUVVGQndNQ0JnZ3JCZ0VGQlFjREFUQVBCZ05WSFJNQkFmOEVCVEFECkFRSC9NQ2tHQTFVZERnUWlCQ0F6aE5nTjVzaitvNXlXS0p5VDJmMjVYNDBHcTZoUTNnc3oycHlPZS9aMXFUQUsKQmdncWhrak9QUVFEQWdOSUFEQkZBaUJiSHQxZGkwSmtMQ2l1dHVSU2xmNE9SOWJxVnZnVjVCTm1EVzZXNTVVYwpBd0loQU85aUZKNEsyUDlFS29LdHFKdllDYUxJa2Z4QmlVam8zOFhXZy93NXFwZVQKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQoaBkFkbWlucyJJCgdXcml0ZXJzEj4SNAgBEjASDBIKCAESAggAEgIIARoPEg0KCUNsaWVudE1TUBABGg8SDQoJQ2xpZW50TVNQEAIaBkFkbWlucyIzCgZBZG1pbnMSKRIfCAESGxIIEgYIARICCAAaDxINCglDbGllbnRNU1AQARoGQWRtaW5zIjgKC0VuZG9yc2VtZW50EikSHwgBEhsSCBIGCAESAggAGg8SDQoJQ2xpZW50TVNQEAMaBkFkbWlucyJeCgdSZWFkZXJzElMSSQgBEkUSEBIOCAESAggAEgIIARICCAIaDxINCglDbGllbnRNU1AQARoPEg0KCUNsaWVudE1TUBADGg8SDQoJQ2xpZW50TVNQEAIaBkFkbWlucyoGQWRtaW5zGkAKFUNoYW5uZWxDcmVhdGlvblBvbGljeRInEgwIAxIICgZBZG1pbnMaFy9DaGFubmVsL09yZGVyZXIvQWRtaW5zKhcvQ2hhbm5lbC9PcmRlcmVyL0FkbWlucyItCgZBZG1pbnMSIxIICAESBBICEgAaFy9DaGFubmVsL09yZGVyZXIvQWRtaW5zKhcvQ2hhbm5lbC9PcmRlcmVyL0FkbWlucxomChBIYXNoaW5nQWxnb3JpdGhtEhISCAoGU0hBMjU2GgZBZG1pbnMaLQoZQmxvY2tEYXRhSGFzaGluZ1N0cnVjdHVyZRIQEgYI/////w8aBkFkbWlucxpSChBPcmRlcmVyQWRkcmVzc2VzEj4SIwohb3JkZXJlcjAub3JkZXJlci5leGFtcGxlLmNvbTo3MDUwGhcvQ2hhbm5lbC9PcmRlcmVyL0FkbWlucxokCgxDYXBhYmlsaXRpZXMSFBIKCggKBFYyXzASABoGQWRtaW5zIiIKBkFkbWlucxIYEg4IAxIKCgZBZG1pbnMQAhoGQWRtaW5zIiIKB1JlYWRlcnMSFxINCAMSCQoHUmVhZGVycxoGQWRtaW5zIiIKB1dyaXRlcnMSFxINCAMSCQoHV3JpdGVycxoGQWRtaW5zKgZBZG1pbnMaDgoECgIKAAoACgAKAAoA"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"genesis-block","namespace":"org-orderer"}}
+    creationTimestamp: "2025-06-03T11:34:45Z"
+    name: genesis-block
+    namespace: org-orderer
+    resourceVersion: "147924"
+    uid: c8dcf956-2e7c-4520-931a-baff90d8c9f0
+- apiVersion: v1
+  data:
+    ca.crt: |
+      <CERTIFICATE_REDACTED>
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2025-04-13T11:24:58Z"
+    name: kube-root-ca.crt
+    namespace: org-orderer
+    resourceVersion: "165901"
+    uid: ac799840-0a11-4850-ab76-055ab07ab6e5
+kind: List
+metadata:
+  resourceVersion: ""

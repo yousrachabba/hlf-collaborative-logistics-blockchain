@@ -1,0 +1,295 @@
+﻿apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny","namespace":"org-orderer"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2025-04-13T11:25:52Z"
+    generation: 1
+    name: default-deny
+    namespace: org-orderer
+    resourceVersion: "3475"
+    uid: 8856d8fd-2da9-4a39-ad82-1384ac23eb78
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns","namespace":"org-orderer"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2025-07-03T19:48:58Z"
+    generation: 1
+    name: allow-dns
+    namespace: org-orderer
+    resourceVersion: "182949"
+    uid: d8f0e23c-7fae-433d-bb83-151b9a3706d0
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    podSelector: {}
+    policyTypes:
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-ingress-from-new-orgs","namespace":"org-orderer"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"organization":"fac-liv"}}},{"namespaceSelector":{"matchLabels":{"organization":"fac-bri"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-new"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-bir"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-lon"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-exe"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-1"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-2"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-3"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-4"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-5"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-6"}}}],"ports":[{"port":7050,"protocol":"TCP"}]}],"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-04-13T06:49:03Z"
+    generation: 1
+    name: allow-ingress-from-new-orgs
+    namespace: org-orderer
+    resourceVersion: "413695"
+    uid: dac4557a-f255-4af1-adf9-ab1918b03a03
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            organization: fac-liv
+      - namespaceSelector:
+          matchLabels:
+            organization: fac-bri
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-new
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-bir
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-lon
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-exe
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-1
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-2
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-3
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-4
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-5
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-6
+      ports:
+      - port: 7050
+        protocol: TCP
+    podSelector: {}
+    policyTypes:
+    - Ingress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-orderer-from-new-org-tools","namespace":"org-orderer"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"organization":"fac-liv"}}},{"namespaceSelector":{"matchLabels":{"organization":"fac-bri"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-new"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-bir"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-lon"}}},{"namespaceSelector":{"matchLabels":{"organization":"wh-exe"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-1"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-2"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-3"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-4"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-5"}}},{"namespaceSelector":{"matchLabels":{"organization":"cli-6"}}}],"ports":[{"port":7050,"protocol":"TCP"},{"port":7053,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"orderer0"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-04-13T21:03:26Z"
+    generation: 1
+    name: allow-orderer-from-new-org-tools
+    namespace: org-orderer
+    resourceVersion: "423527"
+    uid: 6ac80695-6e05-4b37-a91c-01d2f7a7e7d7
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            organization: fac-liv
+      - namespaceSelector:
+          matchLabels:
+            organization: fac-bri
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-new
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-bir
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-lon
+      - namespaceSelector:
+          matchLabels:
+            organization: wh-exe
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-1
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-2
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-3
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-4
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-5
+      - namespaceSelector:
+          matchLabels:
+            organization: cli-6
+      ports:
+      - port: 7050
+        protocol: TCP
+      - port: 7053
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: orderer0
+    policyTypes:
+    - Ingress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-new-peers-to-orderer","namespace":"org-orderer"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-fac-liv"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-fac-bri"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-new"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-bir"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-lon"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-exe"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-1"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-2"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-3"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-4"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-5"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-6"}}}],"ports":[{"port":7050,"protocol":"TCP"},{"port":7053,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"orderer0"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-04-20T23:02:59Z"
+    generation: 1
+    name: allow-new-peers-to-orderer
+    namespace: org-orderer
+    resourceVersion: "454022"
+    uid: ba6f062a-641c-4d6b-858f-f2423d9044ef
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-fac-liv
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-fac-bri
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-new
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-bir
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-lon
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-exe
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-1
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-2
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-3
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-4
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-5
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-6
+      ports:
+      - port: 7050
+        protocol: TCP
+      - port: 7053
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: orderer0
+    policyTypes:
+    - Ingress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-orderer-to-new-peers","namespace":"org-orderer"},"spec":{"egress":[{"ports":[{"port":7051,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-fac-liv"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-fac-bri"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-new"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-bir"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-lon"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-exe"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-1"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-2"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-3"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-4"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-5"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-6"}}}]}],"podSelector":{"matchLabels":{"app":"orderer0"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-20T23:02:59Z"
+    generation: 1
+    name: allow-orderer-to-new-peers
+    namespace: org-orderer
+    resourceVersion: "454023"
+    uid: 6982dec0-7574-4a2c-aa2e-3a8bc503120f
+  spec:
+    egress:
+    - ports:
+      - port: 7051
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-fac-liv
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-fac-bri
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-new
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-bir
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-lon
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-exe
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-1
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-2
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-3
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-4
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-5
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-6
+    podSelector:
+      matchLabels:
+        app: orderer0
+    policyTypes:
+    - Egress
+  status: {}
+kind: List
+metadata:
+  resourceVersion: ""

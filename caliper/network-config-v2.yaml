@@ -1,0 +1,63 @@
+name: logistics-network-v2
+version: "2.0.0"
+caliper:
+  blockchain: fabric
+
+channels:
+  - channelName: factory-warehouse-v-channel
+    contracts:
+      - id: logistics-operations-cc-v2
+        contractID: logistics-cc-fw-v2
+  - channelName: factories-horizontal-channel
+    contracts:
+      - id: logistics-operations-cc-v2
+        contractID: logistics-cc-fh-v2
+  - channelName: warehouses-horizontal-channel
+    contracts:
+      - id: logistics-operations-cc-v2
+        contractID: logistics-cc-wh-v2
+  - channelName: warehouse-client-v-channel
+    contracts:
+      - id: logistics-operations-cc-v2
+        contractID: logistics-cc-wc-v2
+  - channelName: clients-horizontal-channel
+    contracts:
+      - id: logistics-operations-cc-v2
+        contractID: logistics-cc-ch-v2
+
+organizations:
+  - mspid: FacLivMSP
+    identities:
+      certificates:
+        - name: FacLivAdmin
+          clientPrivateKey:
+            path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/facliv.example.com/users/Admin@facliv.example.com/msp/keystore/priv_sk
+          clientSignedCert:
+            path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/facliv.example.com/users/Admin@facliv.example.com/msp/signcerts/Admin@facliv.example.com-cert.pem
+    connectionProfile:
+      path: C:/caliper-workspace/connection-facliv.yaml
+      discover: false
+
+  - mspid: WhNewMSP
+    identities:
+      certificates:
+        - name: WhNewAdmin
+          clientPrivateKey:
+            path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/whnew.example.com/users/Admin@whnew.example.com/msp/keystore/priv_sk
+          clientSignedCert:
+            path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/whnew.example.com/users/Admin@whnew.example.com/msp/signcerts/Admin@whnew.example.com-cert.pem
+    connectionProfile:
+      path: C:/caliper-workspace/connection-whnew.yaml
+      discover: false
+
+  - mspid: Cli1MSP
+    identities:
+      certificates:
+        - name: Cli1Admin
+          clientPrivateKey:
+            path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/cli1.example.com/users/Admin@cli1.example.com/msp/keystore/priv_sk
+          clientSignedCert:
+            path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/cli1.example.com/users/Admin@cli1.example.com/msp/signcerts/Admin@cli1.example.com-cert.pem
+    connectionProfile:
+      path: C:/caliper-workspace/connection-cli1.yaml
+      discover: false

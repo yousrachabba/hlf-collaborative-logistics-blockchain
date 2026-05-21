@@ -1,0 +1,241 @@
+﻿apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2025-04-13T11:24:04Z"
+    labels:
+      kubernetes.io/metadata.name: org-admin
+      name: org-admin
+    name: org-admin
+    resourceVersion: "3521"
+    uid: 011753e6-a6e1-41e8-bb68-40e39adef1fe
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2025-04-13T11:24:58Z"
+    labels:
+      kubernetes.io/metadata.name: org-orderer
+      name: org-orderer
+    name: org-orderer
+    resourceVersion: "185973"
+    uid: be6be21f-a816-49ff-9997-8a6f16c8a756
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-19T11:58:34Z"
+    labels:
+      kubernetes.io/metadata.name: org-chaincode
+    name: org-chaincode
+    resourceVersion: "448768"
+    uid: ee0e2e83-5772-4b72-bb81-6e413642a9fc
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:08Z"
+    labels:
+      kubernetes.io/metadata.name: org-fac-liv
+      name: org-fac-liv
+      organization: fac-liv
+    name: org-fac-liv
+    resourceVersion: "413531"
+    uid: 793c7083-e967-450c-93fa-c007659692b8
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:08Z"
+    labels:
+      kubernetes.io/metadata.name: org-fac-bri
+      name: org-fac-bri
+      organization: fac-bri
+    name: org-fac-bri
+    resourceVersion: "413535"
+    uid: 9c6af3fa-378d-4d8a-a5d7-11277a954e13
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:09Z"
+    labels:
+      kubernetes.io/metadata.name: org-wh-new
+      name: org-wh-new
+      organization: wh-new
+    name: org-wh-new
+    resourceVersion: "413539"
+    uid: ca08943d-68fa-4c6f-8e78-419e3c3c2126
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:09Z"
+    labels:
+      kubernetes.io/metadata.name: org-wh-bir
+      name: org-wh-bir
+      organization: wh-bir
+    name: org-wh-bir
+    resourceVersion: "413543"
+    uid: ac365965-234d-454d-a15f-4e1475df71af
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:10Z"
+    labels:
+      kubernetes.io/metadata.name: org-wh-lon
+      name: org-wh-lon
+      organization: wh-lon
+    name: org-wh-lon
+    resourceVersion: "413547"
+    uid: 1f4711fc-f136-4255-83fb-cd2f3b0ba0eb
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:11Z"
+    labels:
+      kubernetes.io/metadata.name: org-wh-exe
+      name: org-wh-exe
+      organization: wh-exe
+    name: org-wh-exe
+    resourceVersion: "413552"
+    uid: fbac03d0-e766-4603-8716-38b9add008e1
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:11Z"
+    labels:
+      kubernetes.io/metadata.name: org-cli-1
+      name: org-cli-1
+      organization: cli-1
+    name: org-cli-1
+    resourceVersion: "413556"
+    uid: b965fd08-3e03-4617-9731-2101dc9ac1e6
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:12Z"
+    labels:
+      kubernetes.io/metadata.name: org-cli-2
+      name: org-cli-2
+      organization: cli-2
+    name: org-cli-2
+    resourceVersion: "413560"
+    uid: 5ec241ac-8e9b-4a80-b040-cf12dcc8946d
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:12Z"
+    labels:
+      kubernetes.io/metadata.name: org-cli-3
+      name: org-cli-3
+      organization: cli-3
+    name: org-cli-3
+    resourceVersion: "413564"
+    uid: 320a1357-69ba-4fe8-8355-c1e0424fb5f2
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:13Z"
+    labels:
+      kubernetes.io/metadata.name: org-cli-4
+      name: org-cli-4
+      organization: cli-4
+    name: org-cli-4
+    resourceVersion: "413568"
+    uid: 313ad662-075f-455a-819b-f83e1b2097d0
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:13Z"
+    labels:
+      kubernetes.io/metadata.name: org-cli-5
+      name: org-cli-5
+      organization: cli-5
+    name: org-cli-5
+    resourceVersion: "413573"
+    uid: a606ea15-946a-4bba-98e1-3307d1f0a118
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    creationTimestamp: "2026-04-13T06:46:14Z"
+    labels:
+      kubernetes.io/metadata.name: org-cli-6
+      name: org-cli-6
+      organization: cli-6
+    name: org-cli-6
+    resourceVersion: "413577"
+    uid: ab7c6f5f-9a51-4899-87c7-ae2e60164ea6
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+kind: List
+metadata:
+  resourceVersion: ""

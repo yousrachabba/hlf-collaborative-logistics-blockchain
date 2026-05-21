@@ -1,0 +1,1 @@
+﻿Blockchain info: {"height":20,"currentBlockHash":"Tvl/hN8bDyotuvM5G6CS9d1F9FRF91aN5Azf1FaCQz4=","previousBlockHash":"xr4kf5ROH86bu21JLAIWyUWoDKP02DF/8ahUgM1dDis="}

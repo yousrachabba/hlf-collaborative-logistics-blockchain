@@ -1,0 +1,25 @@
+﻿# Crypto material — private keys never committed
+crypto-config-v2/
+*.key
+*_sk
+keystore/
+
+# Caliper node_modules
+caliper/node_modules/
+node_modules/
+
+# Caliper report output
+caliper/report.html
+*.html
+
+# Go build artifacts
+*.exe
+chaincode/vendor/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editor
+.vscode/
+.idea/

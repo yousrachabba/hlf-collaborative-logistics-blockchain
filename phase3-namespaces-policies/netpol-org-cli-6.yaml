@@ -1,0 +1,223 @@
+﻿apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"org-cli-6"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-04-13T06:48:55Z"
+    generation: 1
+    name: default-deny-all
+    namespace: org-cli-6
+    resourceVersion: "413688"
+    uid: 6c8ff2de-a468-4612-8245-7733af84a129
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns","namespace":"org-cli-6"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-13T06:48:55Z"
+    generation: 1
+    name: allow-dns
+    namespace: org-cli-6
+    resourceVersion: "413689"
+    uid: 695c481e-56fe-49de-898b-63f97977ca94
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+    podSelector: {}
+    policyTypes:
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-intra-namespace","namespace":"org-cli-6"},"spec":{"egress":[{"to":[{"podSelector":{}}]}],"ingress":[{"from":[{"podSelector":{}}]}],"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-04-13T06:48:55Z"
+    generation: 1
+    name: allow-intra-namespace
+    namespace: org-cli-6
+    resourceVersion: "413690"
+    uid: 2390edae-2144-49ab-8fb8-3514e1e2276e
+  spec:
+    egress:
+    - to:
+      - podSelector: {}
+    ingress:
+    - from:
+      - podSelector: {}
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-ingress-from-orderer","namespace":"org-cli-6"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"name":"org-orderer"}}}]}],"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-04-13T06:48:56Z"
+    generation: 1
+    name: allow-ingress-from-orderer
+    namespace: org-cli-6
+    resourceVersion: "413692"
+    uid: 02965a00-1554-4840-93bc-5bd0cfa022cb
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            name: org-orderer
+    podSelector: {}
+    policyTypes:
+    - Ingress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-peer-gossip","namespace":"org-cli-6"},"spec":{"egress":[{"ports":[{"port":7051,"protocol":"TCP"},{"port":7053,"protocol":"TCP"}]}],"ingress":[{"ports":[{"port":7051,"protocol":"TCP"},{"port":7053,"protocol":"TCP"}]}],"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-04-13T06:48:56Z"
+    generation: 1
+    name: allow-peer-gossip
+    namespace: org-cli-6
+    resourceVersion: "413693"
+    uid: 0b6d9ae2-e3aa-4e6c-b345-ecbedfea48f8
+  spec:
+    egress:
+    - ports:
+      - port: 7051
+        protocol: TCP
+      - port: 7053
+        protocol: TCP
+    ingress:
+    - ports:
+      - port: 7051
+        protocol: TCP
+      - port: 7053
+        protocol: TCP
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-egress-to-admin","namespace":"org-cli-6"},"spec":{"egress":[{"to":[{"namespaceSelector":{"matchLabels":{"name":"org-admin"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-13T06:48:57Z"
+    generation: 1
+    name: allow-egress-to-admin
+    namespace: org-cli-6
+    resourceVersion: "413694"
+    uid: ce2b901b-e747-45c6-9f6f-bbc3701f99e8
+  spec:
+    egress:
+    - to:
+      - namespaceSelector:
+          matchLabels:
+            name: org-admin
+    podSelector: {}
+    policyTypes:
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-tools-to-orderer-admin","namespace":"org-cli-6"},"spec":{"egress":[{"ports":[{"port":7050,"protocol":"TCP"},{"port":7053,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"name":"org-orderer"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-13T21:03:26Z"
+    generation: 1
+    name: allow-tools-to-orderer-admin
+    namespace: org-cli-6
+    resourceVersion: "423526"
+    uid: 4d1a282f-f61e-47fc-81f0-b89a70fdf4df
+  spec:
+    egress:
+    - ports:
+      - port: 7050
+        protocol: TCP
+      - port: 7053
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            name: org-orderer
+    podSelector: {}
+    policyTypes:
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-egress-to-chaincode","namespace":"org-cli-6"},"spec":{"egress":[{"ports":[{"port":9999,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-chaincode"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-20T21:13:41Z"
+    generation: 1
+    name: allow-egress-to-chaincode
+    namespace: org-cli-6
+    resourceVersion: "452551"
+    uid: b7dfeaeb-8c8f-4399-81ea-2f1437b621eb
+  spec:
+    egress:
+    - ports:
+      - port: 9999
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-chaincode
+    podSelector: {}
+    policyTypes:
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-egress-to-orderer","namespace":"org-cli-6"},"spec":{"egress":[{"ports":[{"port":7050,"protocol":"TCP"},{"port":7053,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-orderer"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-13T06:48:56Z"
+    generation: 2
+    name: allow-egress-to-orderer
+    namespace: org-cli-6
+    resourceVersion: "454035"
+    uid: d70f3919-1f91-497c-a92c-da284d85f7f7
+  spec:
+    egress:
+    - ports:
+      - port: 7050
+        protocol: TCP
+      - port: 7053
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-orderer
+    podSelector: {}
+    policyTypes:
+    - Egress
+  status: {}
+kind: List
+metadata:
+  resourceVersion: ""

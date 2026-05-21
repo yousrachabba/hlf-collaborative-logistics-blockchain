@@ -1,0 +1,12 @@
+[
+  {"name":"PricingNEW","policy":"OR('WhNewMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"PricingBIR","policy":"OR('WhBirMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"PricingLON","policy":"OR('WhLonMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"PricingEXE","policy":"OR('WhExeMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"BudgetsCLI1","policy":"OR('Cli1MSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"BudgetsCLI2","policy":"OR('Cli2MSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"BudgetsCLI3","policy":"OR('Cli3MSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"BudgetsCLI4","policy":"OR('Cli4MSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"BudgetsCLI5","policy":"OR('Cli5MSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"BudgetsCLI6","policy":"OR('Cli6MSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true}
+]

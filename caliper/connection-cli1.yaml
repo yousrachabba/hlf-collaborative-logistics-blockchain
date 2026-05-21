@@ -1,0 +1,53 @@
+name: connection-cli1
+version: "2.0"
+client:
+  organization: Cli1MSP
+  connection:
+    timeout:
+      peer:
+        endorser: "300"
+      orderer: "300"
+
+organizations:
+  Cli1MSP:
+    mspid: Cli1MSP
+    peers:
+      - peer0.cli1.example.com
+
+channels:
+  warehouse-client-v-channel:
+    orderers:
+      - orderer0.orderer.example.com
+    peers:
+      peer0.cli1.example.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+  clients-horizontal-channel:
+    orderers:
+      - orderer0.orderer.example.com
+    peers:
+      peer0.cli1.example.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+
+orderers:
+  orderer0.orderer.example.com:
+    url: grpcs://orderer0.orderer.example.com:7050
+    tlsCACerts:
+      path: C:/HLF-Logistics/crypto-config-v2/ordererOrganizations/orderer.example.com/tlsca/tlsca.orderer.example.com-cert.pem
+    grpcOptions:
+      ssl-target-name-override: orderer0.orderer.example.com
+      hostnameOverride: orderer0.orderer.example.com
+
+peers:
+  peer0.cli1.example.com:
+    url: grpcs://peer0.cli1.example.com:7063
+    tlsCACerts:
+      path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/cli1.example.com/tlsca/tlsca.cli1.example.com-cert.pem
+    grpcOptions:
+      ssl-target-name-override: peer0.cli1.example.com
+      hostnameOverride: peer0.cli1.example.com

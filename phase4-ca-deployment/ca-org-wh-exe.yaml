@@ -1,0 +1,520 @@
+﻿apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"fabric-ca-wh-exe","namespace":"org-wh-exe"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"fabric-ca-wh-exe"}},"template":{"metadata":{"labels":{"app":"fabric-ca-wh-exe"}},"spec":{"containers":[{"env":[{"name":"FABRIC_CA_HOME","value":"/etc/hyperledger/fabric-ca-server"},{"name":"FABRIC_CA_SERVER_CA_NAME","value":"wh-exe-ca"},{"name":"FABRIC_CA_SERVER_TLS_ENABLED","value":"true"}],"image":"hyperledger/fabric-ca:1.5.5","name":"fabric-ca","ports":[{"containerPort":7054}],"volumeMounts":[{"mountPath":"/etc/hyperledger/fabric-ca-server","name":"fabric-ca-home"}]}],"volumes":[{"name":"fabric-ca-home","persistentVolumeClaim":{"claimName":"fabric-ca-wh-exe-pvc"}}]}}}}
+    creationTimestamp: "2026-04-13T06:55:38Z"
+    generation: 1
+    name: fabric-ca-wh-exe
+    namespace: org-wh-exe
+    resourceVersion: "470884"
+    uid: 523c7f2f-339d-42b7-b267-10f6bc552022
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: fabric-ca-wh-exe
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: fabric-ca-wh-exe
+      spec:
+        containers:
+        - env:
+          - name: FABRIC_CA_HOME
+            value: /etc/hyperledger/fabric-ca-server
+          - name: FABRIC_CA_SERVER_CA_NAME
+            value: wh-exe-ca
+          - name: FABRIC_CA_SERVER_TLS_ENABLED
+            value: "true"
+          image: hyperledger/fabric-ca:1.5.5
+          imagePullPolicy: IfNotPresent
+          name: fabric-ca
+          ports:
+          - containerPort: 7054
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/hyperledger/fabric-ca-server
+            name: fabric-ca-home
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: fabric-ca-home
+          persistentVolumeClaim:
+            claimName: fabric-ca-wh-exe-pvc
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-04-13T06:55:38Z"
+      lastUpdateTime: "2026-04-13T06:56:03Z"
+      message: ReplicaSet "fabric-ca-wh-exe-7f56d6bd4d" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-04-29T17:32:15Z"
+      lastUpdateTime: "2026-04-29T17:32:15Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"couchdb-whexe-peer0","namespace":"org-wh-exe"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"couchdb-whexe-peer0"}},"template":{"metadata":{"labels":{"app":"couchdb-whexe-peer0"}},"spec":{"containers":[{"env":[{"name":"COUCHDB_USER","value":"<COUCHDB_USER>"},{"name":"COUCHDB_PASSWORD","value":"<COUCHDB_PASSWORD>"}],"image":"couchdb:3.2.1","name":"couchdb","ports":[{"containerPort":5984}],"volumeMounts":[{"mountPath":"/opt/couchdb/data","name":"couchdb-data"}]}],"volumes":[{"emptyDir":{},"name":"couchdb-data"}]}}}}
+    creationTimestamp: "2026-04-13T07:41:12Z"
+    generation: 1
+    name: couchdb-whexe-peer0
+    namespace: org-wh-exe
+    resourceVersion: "471088"
+    uid: cc0b78e1-130b-46e4-8367-c07d13d0cdf8
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: couchdb-whexe-peer0
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: couchdb-whexe-peer0
+      spec:
+        containers:
+        - env:
+          - name: COUCHDB_USER
+            value: <COUCHDB_USER>
+          - name: COUCHDB_PASSWORD
+            value: <COUCHDB_PASSWORD>
+          image: couchdb:3.2.1
+          imagePullPolicy: IfNotPresent
+          name: couchdb
+          ports:
+          - containerPort: 5984
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /opt/couchdb/data
+            name: couchdb-data
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: couchdb-data
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-04-13T07:41:12Z"
+      lastUpdateTime: "2026-04-13T07:41:18Z"
+      message: ReplicaSet "couchdb-whexe-peer0-5f6794dd5f" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-04-29T17:32:41Z"
+      lastUpdateTime: "2026-04-29T17:32:41Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "5"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"whexe-peer0","namespace":"org-wh-exe"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"whexe-peer0"}},"template":{"metadata":{"labels":{"app":"whexe-peer0"}},"spec":{"containers":[{"args":["echo \"=== Starting whexe Peer0 ===\"\nif [ -f /shared/couchdb-addr ]; then\n  COUCHDB_ADDR=$(cat /shared/couchdb-addr)\n  export CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=\"$COUCHDB_ADDR\"\n  echo \"Using discovered CouchDB address: $COUCHDB_ADDR\"\nelse\n  export CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=\"couchdb-whexe-peer0:5984\"\n  echo \"Using fallback CouchDB service name\"\nfi\necho \"=== Verifying config file exists ===\"\nif [ -f /etc/hyperledger/fabric/core.yaml ]; then\n  echo \"Config file found!\"\nelse\n  echo \"ERROR: Config file missing!\"\n  ls -la /etc/hyperledger/fabric/\nfi\necho \"=== Peer configuration summary ===\"\necho \"Peer ID: $CORE_PEER_ID\"\necho \"MSP ID: $CORE_PEER_LOCALMSPID\"\necho \"Address: $CORE_PEER_ADDRESS\"\necho \"CouchDB: $CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS\"\necho \"TLS Enabled: $CORE_PEER_TLS_ENABLED\"\necho \"=== Starting peer node ===\"\npeer node start\n"],"command":["/bin/sh","-c"],"env":[{"name":"CORE_PEER_ID","value":"peer0.whexe.example.com"},{"name":"CORE_PEER_ADDRESS","value":"peer0.whexe.example.com:7051"},{"name":"CORE_PEER_LISTENADDRESS","value":"0.0.0.0:7051"},{"name":"CORE_PEER_CHAINCODEADDRESS","value":"peer0.whexe.example.com:7052"},{"name":"CORE_PEER_CHAINCODELISTENADDRESS","value":"0.0.0.0:7052"},{"name":"CORE_PEER_GOSSIP_EXTERNALENDPOINT","value":"peer0.whexe.example.com:7051"},{"name":"CORE_PEER_LOCALMSPID","value":"WhExeMSP"},{"name":"CORE_PEER_MSPCONFIGPATH","value":"/etc/hyperledger/fabric/msp"},{"name":"CORE_PEER_TLS_ENABLED","value":"true"},{"name":"CORE_PEER_TLS_CERT_FILE","value":"/etc/hyperledger/fabric/tls/server.crt"},{"name":"CORE_PEER_TLS_KEY_FILE","value":"/etc/hyperledger/fabric/tls/server.key"},{"name":"CORE_PEER_TLS_ROOTCERT_FILE","value":"/etc/hyperledger/fabric/tls/ca.crt"},{"name":"CORE_LEDGER_STATE_STATEDATABASE","value":"CouchDB"},{"name":"CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME","value":"<COUCHDB_USER>"},{"name":"CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD","value":"<COUCHDB_PASSWORD>"},{"name":"FABRIC_LOGGING_SPEC","value":"INFO"}],"image":"hyperledger/fabric-peer:2.4.7","name":"peer","ports":[{"containerPort":7051},{"containerPort":7052},{"containerPort":7053}],"volumeMounts":[{"mountPath":"/opt/hyperledger/ccaas_builder","name":"ccaas-builder-vol"},{"mountPath":"/etc/hyperledger/fabric","name":"fabric-vol"},{"mountPath":"/var/hyperledger/production","name":"data"},{"mountPath":"/shared","name":"shared-vol"},{"mountPath":"/var/run/docker.sock","name":"docker-sock"}]}],"hostAliases":[{"hostnames":["peer0.whexe.example.com","whexe-peer0"],"ip":"127.0.0.1"}],"initContainers":[{"command":["sh","-c","cp -r /opt/hyperledger/ccaas_builder/. /shared/ \u0026\u0026 printf '#!/bin/sh\\nexit 0\\n' \u003e /shared/bin/run \u0026\u0026 chmod +x /shared/bin/run \u0026\u0026 echo DONE \u0026\u0026 ls /shared/bin/"],"image":"hyperledger/fabric-peer:2.4.7","name":"ccaas-run-init","volumeMounts":[{"mountPath":"/shared","name":"ccaas-builder-vol"}]},{"args":["echo \"=== Starting MSP directory setup ===\"\nmkdir -p /etc/hyperledger/fabric/msp/admincerts\nmkdir -p /etc/hyperledger/fabric/msp/cacerts\nmkdir -p /etc/hyperledger/fabric/msp/keystore\nmkdir -p /etc/hyperledger/fabric/msp/signcerts\nmkdir -p /etc/hyperledger/fabric/msp/tlscacerts\necho \"=== Copying certificates ===\"\ncp /secrets/msp/admin_cert /etc/hyperledger/fabric/msp/admincerts/admin.pem\ncp /secrets/msp/ca_cert /etc/hyperledger/fabric/msp/cacerts/ca.pem\ncp /secrets/msp/priv_sk /etc/hyperledger/fabric/msp/keystore/priv_sk\ncp /secrets/msp/peer_cert /etc/hyperledger/fabric/msp/signcerts/peer.pem\ncp /secrets/msp/tls_ca_cert /etc/hyperledger/fabric/msp/tlscacerts/tlsca.pem\nmkdir -p /etc/hyperledger/fabric/tls\ncp /secrets/tls/ca.crt /etc/hyperledger/fabric/tls/\ncp /secrets/tls/server.crt /etc/hyperledger/fabric/tls/\ncp /secrets/tls/server.key /etc/hyperledger/fabric/tls/\necho \"=== Copying core.yaml configuration ===\"\ncp /config/core.yaml /etc/hyperledger/fabric/core.yaml\necho \"=== Setting permissions ===\"\nchmod -R 755 /etc/hyperledger/fabric\nchmod 777 /etc/hyperledger/fabric/msp/keystore\nchmod 777 /etc/hyperledger/fabric/tls\necho \"=== MSP setup completed successfully ===\"\n"],"command":["/bin/sh","-c"],"image":"busybox:1.35","name":"init-msp","volumeMounts":[{"mountPath":"/etc/hyperledger/fabric","name":"fabric-vol"},{"mountPath":"/secrets/msp","name":"msp"},{"mountPath":"/secrets/tls","name":"tls"},{"mountPath":"/config","name":"peer-config"}]},{"args":["echo \"=== Discovering CouchDB address ===\"\nCOUCHDB_SERVICE=\"couchdb-whexe-peer0:5984\"\necho \"Testing service name: $COUCHDB_SERVICE\"\nif wget -q -T 5 -O /dev/null http://$COUCHDB_SERVICE 2\u003e/dev/null; then\n  echo \"SUCCESS: CouchDB accessible via service name\"\n  echo \"$COUCHDB_SERVICE\" \u003e /shared/couchdb-addr\n  echo \"=== CouchDB discovery completed (service name) ===\"\nelse\n  echo \"WARNING: CouchDB not reachable, using service name as fallback\"\n  echo \"$COUCHDB_SERVICE\" \u003e /shared/couchdb-addr\n  echo \"=== CouchDB discovery completed (fallback) ===\"\nfi\n"],"command":["/bin/sh","-c"],"image":"busybox:1.35","name":"discover-couchdb","volumeMounts":[{"mountPath":"/shared","name":"shared-vol"}]}],"volumes":[{"emptyDir":{},"name":"ccaas-builder-vol"},{"emptyDir":{},"name":"fabric-vol"},{"emptyDir":{},"name":"shared-vol"},{"name":"msp","secret":{"secretName":"whexe-peer0-msp"}},{"name":"tls","secret":{"secretName":"whexe-peer0-tls"}},{"configMap":{"name":"whexe-peer0-config"},"name":"peer-config"},{"name":"data","persistentVolumeClaim":{"claimName":"whexe-peer0-data"}},{"hostPath":{"path":"/var/run/docker.sock","type":"Socket"},"name":"docker-sock"}]}}}}
+    creationTimestamp: "2026-04-13T08:44:58Z"
+    generation: 17
+    name: whexe-peer0
+    namespace: org-wh-exe
+    resourceVersion: "548626"
+    uid: 6bbf1a42-1e16-45ec-8fa7-662e085b0348
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: whexe-peer0
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-05-18T13:01:41+01:00"
+        creationTimestamp: null
+        labels:
+          app: whexe-peer0
+      spec:
+        containers:
+        - args:
+          - |
+            echo "=== Starting whexe Peer0 ==="
+            if [ -f /shared/couchdb-addr ]; then
+              COUCHDB_ADDR=$(cat /shared/couchdb-addr)
+              export CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS="$COUCHDB_ADDR"
+              echo "Using discovered CouchDB address: $COUCHDB_ADDR"
+            else
+              export CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS="couchdb-whexe-peer0:5984"
+              echo "Using fallback CouchDB service name"
+            fi
+            echo "=== Verifying config file exists ==="
+            if [ -f /etc/hyperledger/fabric/core.yaml ]; then
+              echo "Config file found!"
+            else
+              echo "ERROR: Config file missing!"
+              ls -la /etc/hyperledger/fabric/
+            fi
+            echo "=== Peer configuration summary ==="
+            echo "Peer ID: $CORE_PEER_ID"
+            echo "MSP ID: $CORE_PEER_LOCALMSPID"
+            echo "Address: $CORE_PEER_ADDRESS"
+            echo "CouchDB: $CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS"
+            echo "TLS Enabled: $CORE_PEER_TLS_ENABLED"
+            echo "=== Starting peer node ==="
+            peer node start
+          command:
+          - /bin/sh
+          - -c
+          env:
+          - name: CORE_PEER_ID
+            value: peer0.whexe.example.com
+          - name: CORE_PEER_ADDRESS
+            value: peer0.whexe.example.com:7051
+          - name: CORE_PEER_LISTENADDRESS
+            value: 0.0.0.0:7051
+          - name: CORE_PEER_CHAINCODEADDRESS
+            value: peer0.whexe.example.com:7052
+          - name: CORE_PEER_CHAINCODELISTENADDRESS
+            value: 0.0.0.0:7052
+          - name: CORE_PEER_GOSSIP_EXTERNALENDPOINT
+            value: peer0.whexe.example.com:7051
+          - name: CORE_PEER_LOCALMSPID
+            value: WhExeMSP
+          - name: CORE_PEER_MSPCONFIGPATH
+            value: /etc/hyperledger/fabric/msp
+          - name: CORE_PEER_TLS_ENABLED
+            value: "true"
+          - name: CORE_PEER_TLS_CERT_FILE
+            value: /etc/hyperledger/fabric/tls/server.crt
+          - name: CORE_PEER_TLS_KEY_FILE
+            value: /etc/hyperledger/fabric/tls/server.key
+          - name: CORE_PEER_TLS_ROOTCERT_FILE
+            value: /etc/hyperledger/fabric/tls/ca.crt
+          - name: CORE_LEDGER_STATE_STATEDATABASE
+            value: CouchDB
+          - name: CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME
+            value: <COUCHDB_USER>
+          - name: CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD
+            value: <COUCHDB_PASSWORD>
+          - name: FABRIC_LOGGING_SPEC
+            value: INFO
+          image: hyperledger/fabric-peer:2.4.7
+          imagePullPolicy: IfNotPresent
+          name: peer
+          ports:
+          - containerPort: 7051
+            protocol: TCP
+          - containerPort: 7052
+            protocol: TCP
+          - containerPort: 7053
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /opt/hyperledger/ccaas_builder
+            name: ccaas-builder-vol
+          - mountPath: /etc/hyperledger/fabric
+            name: fabric-vol
+          - mountPath: /var/hyperledger/production
+            name: data
+          - mountPath: /shared
+            name: shared-vol
+          - mountPath: /var/run/docker.sock
+            name: docker-sock
+        dnsPolicy: ClusterFirst
+        hostAliases:
+        - hostnames:
+          - peer0.whexe.example.com
+          - whexe-peer0
+          ip: 127.0.0.1
+        - hostnames:
+          - orderer0.orderer.example.com
+          ip: 10.43.191.21
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - cp -r /opt/hyperledger/ccaas_builder/. /shared/ && printf '#!/bin/sh\nexit
+            0\n' > /shared/bin/run && chmod +x /shared/bin/run && echo DONE && ls
+            /shared/bin/
+          image: hyperledger/fabric-peer:2.4.7
+          imagePullPolicy: IfNotPresent
+          name: ccaas-run-init
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /shared
+            name: ccaas-builder-vol
+        - args:
+          - |
+            echo "=== Starting MSP directory setup ==="
+            mkdir -p /etc/hyperledger/fabric/msp/admincerts
+            mkdir -p /etc/hyperledger/fabric/msp/cacerts
+            mkdir -p /etc/hyperledger/fabric/msp/keystore
+            mkdir -p /etc/hyperledger/fabric/msp/signcerts
+            mkdir -p /etc/hyperledger/fabric/msp/tlscacerts
+            echo "=== Copying certificates ==="
+            cp /secrets/msp/admin_cert /etc/hyperledger/fabric/msp/admincerts/admin.pem
+            cp /secrets/msp/ca_cert /etc/hyperledger/fabric/msp/cacerts/ca.pem
+            cp /secrets/msp/priv_sk /etc/hyperledger/fabric/msp/keystore/priv_sk
+            cp /secrets/msp/peer_cert /etc/hyperledger/fabric/msp/signcerts/peer.pem
+            cp /secrets/msp/tls_ca_cert /etc/hyperledger/fabric/msp/tlscacerts/tlsca.pem
+            mkdir -p /etc/hyperledger/fabric/tls
+            cp /secrets/tls/ca.crt /etc/hyperledger/fabric/tls/
+            cp /secrets/tls/server.crt /etc/hyperledger/fabric/tls/
+            cp /secrets/tls/server.key /etc/hyperledger/fabric/tls/
+            echo "=== Copying core.yaml configuration ==="
+            cp /config/core.yaml /etc/hyperledger/fabric/core.yaml
+            echo "=== Setting permissions ==="
+            chmod -R 755 /etc/hyperledger/fabric
+            chmod 777 /etc/hyperledger/fabric/msp/keystore
+            chmod 777 /etc/hyperledger/fabric/tls
+            echo "=== MSP setup completed successfully ==="
+          command:
+          - /bin/sh
+          - -c
+          image: busybox:1.35
+          imagePullPolicy: IfNotPresent
+          name: init-msp
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/hyperledger/fabric
+            name: fabric-vol
+          - mountPath: /secrets/msp
+            name: msp
+          - mountPath: /secrets/tls
+            name: tls
+          - mountPath: /config
+            name: peer-config
+        - args:
+          - |
+            echo "=== Discovering CouchDB address ==="
+            COUCHDB_SERVICE="couchdb-whexe-peer0:5984"
+            echo "Testing service name: $COUCHDB_SERVICE"
+            if wget -q -T 5 -O /dev/null http://$COUCHDB_SERVICE 2>/dev/null; then
+              echo "SUCCESS: CouchDB accessible via service name"
+              echo "$COUCHDB_SERVICE" > /shared/couchdb-addr
+              echo "=== CouchDB discovery completed (service name) ==="
+            else
+              echo "WARNING: CouchDB not reachable, using service name as fallback"
+              echo "$COUCHDB_SERVICE" > /shared/couchdb-addr
+              echo "=== CouchDB discovery completed (fallback) ==="
+            fi
+          command:
+          - /bin/sh
+          - -c
+          image: busybox:1.35
+          imagePullPolicy: IfNotPresent
+          name: discover-couchdb
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /shared
+            name: shared-vol
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: ccaas-builder-vol
+        - emptyDir: {}
+          name: fabric-vol
+        - emptyDir: {}
+          name: shared-vol
+        - name: msp
+          secret:
+            defaultMode: 420
+            secretName: whexe-peer0-msp
+        - name: tls
+          secret:
+            defaultMode: 420
+            secretName: whexe-peer0-tls
+        - configMap:
+            defaultMode: 420
+            name: whexe-peer0-config
+          name: peer-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: whexe-peer0-data
+        - hostPath:
+            path: /var/run/docker.sock
+            type: Socket
+          name: docker-sock
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-05-18T12:27:41Z"
+      lastUpdateTime: "2026-05-18T12:27:42Z"
+      message: ReplicaSet "whexe-peer0-6f8757bf5d" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-05-18T12:29:05Z"
+      lastUpdateTime: "2026-05-18T12:29:05Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 17
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"fabric-ca-wh-exe","namespace":"org-wh-exe"},"spec":{"ports":[{"port":7054,"targetPort":7054}],"selector":{"app":"fabric-ca-wh-exe"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-13T06:55:38Z"
+    name: fabric-ca-wh-exe
+    namespace: org-wh-exe
+    resourceVersion: "413951"
+    uid: b174d516-a3a4-46a1-a5c9-3ca7a45d0d1d
+  spec:
+    clusterIP: 10.43.188.91
+    clusterIPs:
+    - 10.43.188.91
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 7054
+      protocol: TCP
+      targetPort: 7054
+    selector:
+      app: fabric-ca-wh-exe
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"couchdb-whexe-peer0","namespace":"org-wh-exe"},"spec":{"ports":[{"name":"http","port":5984,"targetPort":5984}],"selector":{"app":"couchdb-whexe-peer0"}}}
+    creationTimestamp: "2026-04-13T07:41:12Z"
+    name: couchdb-whexe-peer0
+    namespace: org-wh-exe
+    resourceVersion: "415264"
+    uid: 64d79aee-446e-499c-becb-febd4bf478b6
+  spec:
+    clusterIP: 10.43.154.21
+    clusterIPs:
+    - 10.43.154.21
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 5984
+      protocol: TCP
+      targetPort: 5984
+    selector:
+      app: couchdb-whexe-peer0
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"whexe-peer0","namespace":"org-wh-exe"},"spec":{"ports":[{"name":"grpc","port":7051,"targetPort":7051},{"name":"chaincode","port":7052,"targetPort":7052},{"name":"event","port":7053,"targetPort":7053}],"selector":{"app":"whexe-peer0"}}}
+    creationTimestamp: "2026-04-13T08:06:57Z"
+    name: whexe-peer0
+    namespace: org-wh-exe
+    resourceVersion: "416383"
+    uid: cc39d5e3-cadd-49fd-8c57-4c1192e3d34d
+  spec:
+    clusterIP: 10.43.61.110
+    clusterIPs:
+    - 10.43.61.110
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: grpc
+      port: 7051
+      protocol: TCP
+      targetPort: 7051
+    - name: chaincode
+      port: 7052
+      protocol: TCP
+      targetPort: 7052
+    - name: event
+      port: 7053
+      protocol: TCP
+      targetPort: 7053
+    selector:
+      app: whexe-peer0
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""

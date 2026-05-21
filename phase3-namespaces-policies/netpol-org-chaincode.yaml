@@ -1,0 +1,110 @@
+﻿apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"org-chaincode"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-04-20T21:13:40Z"
+    generation: 1
+    name: default-deny-all
+    namespace: org-chaincode
+    resourceVersion: "452537"
+    uid: 3a658daa-8d73-4687-97af-0268357d186e
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns","namespace":"org-chaincode"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-20T21:13:40Z"
+    generation: 1
+    name: allow-dns
+    namespace: org-chaincode
+    resourceVersion: "452538"
+    uid: 074a740b-9412-4866-96d2-7b07d5694963
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    podSelector: {}
+    policyTypes:
+    - Egress
+  status: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-ingress-from-peers","namespace":"org-chaincode"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-fac-liv"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-fac-bri"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-new"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-bir"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-lon"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-wh-exe"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-1"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-2"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-3"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-4"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-5"}}},{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"org-cli-6"}}}],"ports":[{"port":9999,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"logistics-cc-v2"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-04-20T21:13:40Z"
+    generation: 1
+    name: allow-ingress-from-peers
+    namespace: org-chaincode
+    resourceVersion: "452539"
+    uid: 79bc7ebd-b392-4627-bac3-9f8b584f0374
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-fac-liv
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-fac-bri
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-new
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-bir
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-lon
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-wh-exe
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-1
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-2
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-3
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-4
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-5
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: org-cli-6
+      ports:
+      - port: 9999
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: logistics-cc-v2
+    policyTypes:
+    - Ingress
+  status: {}
+kind: List
+metadata:
+  resourceVersion: ""

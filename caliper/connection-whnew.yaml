@@ -1,0 +1,62 @@
+name: connection-whnew
+version: "2.0"
+client:
+  organization: WhNewMSP
+  connection:
+    timeout:
+      peer:
+        endorser: "300"
+      orderer: "300"
+
+organizations:
+  WhNewMSP:
+    mspid: WhNewMSP
+    peers:
+      - peer0.whnew.example.com
+
+channels:
+  factory-warehouse-v-channel:
+    orderers:
+      - orderer0.orderer.example.com
+    peers:
+      peer0.whnew.example.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+  warehouses-horizontal-channel:
+    orderers:
+      - orderer0.orderer.example.com
+    peers:
+      peer0.whnew.example.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+  warehouse-client-v-channel:
+    orderers:
+      - orderer0.orderer.example.com
+    peers:
+      peer0.whnew.example.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+
+orderers:
+  orderer0.orderer.example.com:
+    url: grpcs://orderer0.orderer.example.com:7050
+    tlsCACerts:
+      path: C:/HLF-Logistics/crypto-config-v2/ordererOrganizations/orderer.example.com/tlsca/tlsca.orderer.example.com-cert.pem
+    grpcOptions:
+      ssl-target-name-override: orderer0.orderer.example.com
+      hostnameOverride: orderer0.orderer.example.com
+
+peers:
+  peer0.whnew.example.com:
+    url: grpcs://peer0.whnew.example.com:7062
+    tlsCACerts:
+      path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/whnew.example.com/tlsca/tlsca.whnew.example.com-cert.pem
+    grpcOptions:
+      ssl-target-name-override: peer0.whnew.example.com
+      hostnameOverride: peer0.whnew.example.com

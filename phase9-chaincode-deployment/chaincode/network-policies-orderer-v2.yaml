@@ -1,0 +1,350 @@
+# Allow all 12 new peer namespaces to reach orderer port 7050
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-new-peers-to-orderer
+  namespace: org-orderer
+spec:
+  podSelector:
+    matchLabels:
+      app: orderer0
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-fac-liv
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-fac-bri
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-new
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-bir
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-lon
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-exe
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-1
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-2
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-3
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-4
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-5
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-6
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+# Allow orderer to send blocks back to all 12 new peer namespaces
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-orderer-to-new-peers
+  namespace: org-orderer
+spec:
+  podSelector:
+    matchLabels:
+      app: orderer0
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-fac-liv
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-fac-bri
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-new
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-bir
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-lon
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-wh-exe
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-1
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-2
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-3
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-4
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-5
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-cli-6
+    ports:
+    - port: 7051
+      protocol: TCP
+---
+# Allow egress from all 12 new namespaces to orderer port 7050
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-fac-liv
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-fac-bri
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-wh-new
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-wh-bir
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-wh-lon
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-wh-exe
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-cli-1
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-cli-2
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-cli-3
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-cli-4
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-cli-5
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-to-orderer
+  namespace: org-cli-6
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: org-orderer
+    ports:
+    - port: 7050
+      protocol: TCP
+    - port: 7053
+      protocol: TCP

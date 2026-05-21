@@ -1,0 +1,106 @@
+﻿apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"fabric-ca-orderer","namespace":"org-orderer"},"spec":{"ports":[{"port":7054,"targetPort":7054}],"selector":{"app":"fabric-ca-orderer"},"type":"ClusterIP"}}
+    creationTimestamp: "2025-04-13T11:41:45Z"
+    name: fabric-ca-orderer
+    namespace: org-orderer
+    resourceVersion: "3907"
+    uid: 04a424e6-236f-4984-a569-dd3819ab33b2
+  spec:
+    clusterIP: 10.43.196.30
+    clusterIPs:
+    - 10.43.196.30
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 7054
+      protocol: TCP
+      targetPort: 7054
+    selector:
+      app: fabric-ca-orderer
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"orderer0","namespace":"org-orderer"},"spec":{"ports":[{"name":"grpc","port":7050,"targetPort":7050},{"name":"admin","port":7053,"targetPort":7053},{"name":"operations","port":8443,"targetPort":8443}],"selector":{"app":"orderer0"}}}
+    creationTimestamp: "2025-05-16T13:03:27Z"
+    name: orderer0
+    namespace: org-orderer
+    resourceVersion: "166794"
+    uid: 4b2e8216-109c-4694-a3af-f25dc47a24bb
+  spec:
+    clusterIP: 10.43.54.154
+    clusterIPs:
+    - 10.43.54.154
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: grpc
+      port: 7050
+      protocol: TCP
+      targetPort: 7050
+    - name: admin
+      port: 7053
+      protocol: TCP
+      targetPort: 7053
+    - name: operations
+      port: 8443
+      protocol: TCP
+      targetPort: 8443
+    selector:
+      app: orderer0
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"orderer0-orderer-example-com","namespace":"org-orderer"},"spec":{"ports":[{"name":"orderer","port":7050,"targetPort":7050},{"name":"admin","port":7053,"targetPort":7053}],"selector":{"app":"orderer0"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-03-09T15:05:23Z"
+    name: orderer0-orderer-example-com
+    namespace: org-orderer
+    resourceVersion: "286936"
+    uid: f67c7545-a318-4210-9065-0a715c763c16
+  spec:
+    clusterIP: 10.43.191.21
+    clusterIPs:
+    - 10.43.191.21
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: orderer
+      port: 7050
+      protocol: TCP
+      targetPort: 7050
+    - name: admin
+      port: 7053
+      protocol: TCP
+      targetPort: 7053
+    selector:
+      app: orderer0
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""

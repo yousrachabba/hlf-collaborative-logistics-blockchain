@@ -1,0 +1,8 @@
+[
+  {"name":"CostsLIV","policy":"OR('FacLivMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"CostsBRI","policy":"OR('FacBriMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"PricingNEW","policy":"OR('WhNewMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"PricingBIR","policy":"OR('WhBirMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"PricingLON","policy":"OR('WhLonMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"PricingEXE","policy":"OR('WhExeMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true}
+]

@@ -1,0 +1,128 @@
+﻿apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"logistics-cc-v2","namespace":"org-chaincode"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"logistics-cc-v2"}},"template":{"metadata":{"labels":{"app":"logistics-cc-v2"}},"spec":{"containers":[{"env":[{"name":"CHAINCODE_SERVER_ADDRESS","value":"0.0.0.0:9999"},{"name":"CHAINCODE_CCID","value":"logistics-operations-cc-v2:55ba659610065f4e7c85172ba4552fb2516a9466d4f396f48cadd67e93669030"},{"name":"CORE_CHAINCODE_ID_NAME","value":"logistics-operations-cc-v2:55ba659610065f4e7c85172ba4552fb2516a9466d4f396f48cadd67e93669030"}],"image":"logistics-cc:v2-new","imagePullPolicy":"Never","name":"chaincode","ports":[{"containerPort":9999}],"resources":{"limits":{"cpu":"200m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}}]}}}}
+    creationTimestamp: "2026-04-20T22:02:17Z"
+    generation: 1
+    name: logistics-cc-v2
+    namespace: org-chaincode
+    resourceVersion: "470950"
+    uid: 307a3542-fbb2-470b-8bd1-579edaddc78e
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: logistics-cc-v2
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: logistics-cc-v2
+      spec:
+        containers:
+        - env:
+          - name: CHAINCODE_SERVER_ADDRESS
+            value: 0.0.0.0:9999
+          - name: CHAINCODE_CCID
+            value: logistics-operations-cc-v2:55ba659610065f4e7c85172ba4552fb2516a9466d4f396f48cadd67e93669030
+          - name: CORE_CHAINCODE_ID_NAME
+            value: logistics-operations-cc-v2:55ba659610065f4e7c85172ba4552fb2516a9466d4f396f48cadd67e93669030
+          image: logistics-cc:v2-new
+          imagePullPolicy: Never
+          name: chaincode
+          ports:
+          - containerPort: 9999
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-04-20T22:02:17Z"
+      lastUpdateTime: "2026-04-20T22:02:20Z"
+      message: ReplicaSet "logistics-cc-v2-754f6f5678" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-04-29T17:32:25Z"
+      lastUpdateTime: "2026-04-29T17:32:25Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"logistics-cc-v2-svc","namespace":"org-chaincode"},"spec":{"ports":[{"port":9999,"targetPort":9999}],"selector":{"app":"logistics-cc-v2"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-19T12:01:26Z"
+    name: logistics-cc-v2-svc
+    namespace: org-chaincode
+    resourceVersion: "448811"
+    uid: 1dbf5c69-023e-4c28-8824-e73532980fea
+  spec:
+    clusterIP: 10.43.78.87
+    clusterIPs:
+    - 10.43.78.87
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 9999
+      protocol: TCP
+      targetPort: 9999
+    selector:
+      app: logistics-cc-v2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  data:
+    ca.crt: |
+      <CERTIFICATE_REDACTED>
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-04-19T11:58:34Z"
+    name: kube-root-ca.crt
+    namespace: org-chaincode
+    resourceVersion: "448771"
+    uid: c08938ce-3ee9-4b1e-af2c-98bddee7eb28
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,1 @@
+﻿Blockchain info: {"height":22,"currentBlockHash":"ogTItHU9/edif0RhADVLznfu7foQBL4cn+3DQ6AiJCs=","previousBlockHash":"vc+nKLD5+5b3hQgb/GNBd/taBvh6PjA/PNW5ZLt+9B8="}

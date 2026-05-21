@@ -1,0 +1,53 @@
+name: connection-facliv
+version: "2.0"
+client:
+  organization: FacLivMSP
+  connection:
+    timeout:
+      peer:
+        endorser: "300"
+      orderer: "300"
+
+organizations:
+  FacLivMSP:
+    mspid: FacLivMSP
+    peers:
+      - peer0.facliv.example.com
+
+channels:
+  factory-warehouse-v-channel:
+    orderers:
+      - orderer0.orderer.example.com
+    peers:
+      peer0.facliv.example.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+  factories-horizontal-channel:
+    orderers:
+      - orderer0.orderer.example.com
+    peers:
+      peer0.facliv.example.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+
+orderers:
+  orderer0.orderer.example.com:
+    url: grpcs://orderer0.orderer.example.com:7050
+    tlsCACerts:
+      path: C:/HLF-Logistics/crypto-config-v2/ordererOrganizations/orderer.example.com/tlsca/tlsca.orderer.example.com-cert.pem
+    grpcOptions:
+      ssl-target-name-override: orderer0.orderer.example.com
+      hostnameOverride: orderer0.orderer.example.com
+
+peers:
+  peer0.facliv.example.com:
+    url: grpcs://peer0.facliv.example.com:7061
+    tlsCACerts:
+      path: C:/HLF-Logistics/crypto-config-v2/peerOrganizations/facliv.example.com/tlsca/tlsca.facliv.example.com-cert.pem
+    grpcOptions:
+      ssl-target-name-override: peer0.facliv.example.com
+      hostnameOverride: peer0.facliv.example.com

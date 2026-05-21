@@ -1,0 +1,4 @@
+[
+  {"name":"CostsLIV","policy":"OR('FacLivMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true},
+  {"name":"CostsBRI","policy":"OR('FacBriMSP.member')","requiredPeerCount":0,"maxPeerCount":1,"blockToLive":0,"memberOnlyRead":true,"memberOnlyWrite":true}
+]

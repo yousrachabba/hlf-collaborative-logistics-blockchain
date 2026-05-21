@@ -1,0 +1,76 @@
+﻿peer:
+  id: peer0.facliv.example.com
+  networkId: dev
+  address: 0.0.0.0:7051
+  addressAutoDetect: false
+  fileSystemPath: /var/hyperledger/production
+  BCCSP:
+    Default: SW
+    SW:
+      Hash: SHA2
+      Security: 256
+      FileKeyStore:
+        KeyStore: /etc/hyperledger/fabric/msp/keystore
+  mspConfigPath: /etc/hyperledger/fabric/msp
+  localMspId: FacLivMSP
+  tls:
+    enabled: true
+    cert:
+      file: /etc/hyperledger/fabric/tls/server.crt
+    key:
+      file: /etc/hyperledger/fabric/tls/server.key
+    rootcert:
+      file: /etc/hyperledger/fabric/tls/ca.crt
+  gossip:
+    bootstrap: 127.0.0.1:7051
+    useLeaderElection: false
+    orgLeader: true
+    endpoint: peer0.facliv.example.com:7051
+    externalEndpoint: peer0.facliv.example.com:7051
+  chaincodeListenAddress: 0.0.0.0:7052
+  chaincodeAddress: peer0.facliv.example.com:7052
+  handlers:
+    authFilters:
+      - name: DefaultAuth
+    decorators:
+      - name: DefaultDecorator
+    endorsers:
+      escc:
+        name: DefaultEndorsement
+    validators:
+      vscc:
+        name: DefaultValidation
+ledger:
+  state:
+    stateDatabase: CouchDB
+    couchDBConfig:
+      couchDBAddress: couchdb-facliv-peer0:5984
+      username: admin
+      password: <CA_PASSWORD>
+      maxRetries: 3
+      maxRetriesOnStartup: 12
+      requestTimeout: 35s
+chaincode:
+  mode: net
+  keepalive: 0
+  startuptimeout: 300s
+  executetimeout: 30s
+  externalBuilders:
+  - name: ccaas_builder
+    path: /opt/hyperledger/ccaas_builder
+    propagateEnvironment:
+    - CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG
+  system:
+    _lifecycle: enable
+    cscc: enable
+    lscc: enable
+    escc: enable
+    vscc: enable
+    qscc: enable
+  logging:
+    level: info
+    shim: warning
+vm:
+  endpoint: ""
+operations:
+  listenAddress: 0.0.0.0:9443

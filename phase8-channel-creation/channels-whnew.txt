@@ -1,0 +1,4 @@
+﻿Channels peers has joined: 
+warehouse-client-v-channel
+factory-warehouse-v-channel
+warehouses-horizontal-channel

@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logistics-cc-v2
+  namespace: org-chaincode
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logistics-cc-v2
+  template:
+    metadata:
+      labels:
+        app: logistics-cc-v2
+    spec:
+      containers:
+      - name: chaincode
+        image: logistics-cc:v2-new
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9999
+        env:
+        - name: CHAINCODE_SERVER_ADDRESS
+          value: "0.0.0.0:9999"
+        - name: CHAINCODE_CCID
+          value: "logistics-operations-cc-v2:55ba659610065f4e7c85172ba4552fb2516a9466d4f396f48cadd67e93669030"
+        - name: CORE_CHAINCODE_ID_NAME
+          value: "logistics-operations-cc-v2:55ba659610065f4e7c85172ba4552fb2516a9466d4f396f48cadd67e93669030"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: logistics-cc-v2-svc
+  namespace: org-chaincode
+spec:
+  selector:
+    app: logistics-cc-v2
+  ports:
+  - port: 9999
+    targetPort: 9999
+  type: ClusterIP
