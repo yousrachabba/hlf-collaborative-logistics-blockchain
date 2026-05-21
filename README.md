@@ -3,7 +3,7 @@
 ## Multi-Organizational Hyperledger Fabric Network for Logistics Collaboration
 ### 12 Independent MSPs · 5 Channels · Per-Org PDC · Kubernetes (Rancher Desktop)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19291531.svg)](https://doi.org/10.5281/zenodo.19291531)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20325561.svg)](https://doi.org/10.5281/zenodo.20325561)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Fabric 2.4.7](https://img.shields.io/badge/Fabric-2.4.7-green.svg)](https://hyperledger-fabric.readthedocs.io/)
 [![Kubernetes 1.25.16](https://img.shields.io/badge/Kubernetes-1.25.16-blue.svg)](https://kubernetes.io/)
